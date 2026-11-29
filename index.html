@@ -183,9 +183,16 @@
     }
 
     .topbar-title {
-      font-size: 13px;
-      font-weight: 800;
+      font-size: 17px;
+      font-weight: 850;
+      letter-spacing: .25px;
       color: #ffffff;
+      line-height: 1;
+    }
+
+    .topbar-title .brand-accent {
+      color: #ffd43b;
+      margin-left: 4px;
     }
 
     .topbar-tag {
@@ -1991,7 +1998,7 @@
 
     <header class="topbar">
       <button class="mobile-menu" id="mobileMenu" aria-label="Buka menu">☰</button>
-      <div class="topbar-title" id="topbarTitle">DIGITAL KJJ</div>
+      <div class="topbar-title" id="topbarTitle"><span>DIGITAL</span><span class="brand-accent">KJJ</span></div>
       <div class="topbar-tag">KELAS XI · FASE F</div>
     </header>
 
@@ -2677,7 +2684,7 @@
 
       currentPage = pageId;
 
-      document.getElementById("topbarTitle").textContent = "DIGITAL KJJ";
+      document.getElementById("topbarTitle").innerHTML = '<span>DIGITAL</span><span class="brand-accent">KJJ</span>';
 
       updatePageNavigation();
 
