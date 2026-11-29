@@ -777,9 +777,9 @@
     /* Flipbook FlipHTML5: dua halaman dan animasi dikelola oleh FlipHTML5 */
     .flipbook-embed {
       position: relative;
+      padding-top: max(60%, 324px);
       width: 100%;
-      aspect-ratio: 5 / 3;
-      min-height: 420px;
+      height: 0;
       overflow: hidden;
       border-radius: 12px;
       background: #fff;
@@ -788,10 +788,11 @@
 
     .flipbook-embed iframe {
       position: absolute;
-      inset: 0;
+      border: none;
       width: 100%;
       height: 100%;
-      border: 0;
+      left: 0;
+      top: 0;
       display: block;
     }
 
@@ -1160,10 +1161,7 @@
         min-height: 350px;
       }
 
-      .flipbook-embed {
-        min-height: 380px;
-        aspect-ratio: 4 / 3;
-      }
+      
 
       .book-page {
         min-height: 300px;
@@ -1220,10 +1218,7 @@
         padding: 0;
       }
 
-      .flipbook-embed {
-        min-height: 340px;
-        aspect-ratio: 3 / 4;
-      }
+      
 
       .book-page {
         min-height: 250px;
@@ -1783,13 +1778,13 @@
 
             <div class="flipbook-embed">
               <iframe
-                src="https://online.fliphtml5.com/lakfe/materi_dasar/#p=2"
-                title="materi_dasar"
-                loading="lazy"
-                allowfullscreen
-                allow="fullscreen"
-                referrerpolicy="strict-origin-when-cross-origin">
-              </iframe>
+                  src="https://online.fliphtml5.com/lakfe/materi_dasar/#p=2"
+                  title="materi_dasar"
+                  seamless="seamless"
+                  scrolling="no"
+                  frameborder="0"
+                  allowtransparency="true"
+                  allowfullscreen="true"></iframe>
             </div>
           </div>
         </div>
@@ -1806,13 +1801,13 @@
 
             <div class="flipbook-embed">
               <iframe
-                src="https://online.fliphtml5.com/lakfe/template_jobsheet/#p=2"
-                title="template_jobsheet"
-                loading="lazy"
-                allowfullscreen
-                allow="fullscreen"
-                referrerpolicy="strict-origin-when-cross-origin">
-              </iframe>
+                  src="https://online.fliphtml5.com/lakfe/template_jobsheet/#p=2"
+                  title="template_jobsheet"
+                  seamless="seamless"
+                  scrolling="no"
+                  frameborder="0"
+                  allowtransparency="true"
+                  allowfullscreen="true"></iframe>
             </div>
           </div>
         </div>
@@ -1829,13 +1824,13 @@
 
             <div class="flipbook-embed">
               <iframe
-                src="https://online.fliphtml5.com/lakfe/materi_peta_topografi/#p=2"
-                title="materi_peta_topografi"
-                loading="lazy"
-                allowfullscreen
-                allow="fullscreen"
-                referrerpolicy="strict-origin-when-cross-origin">
-              </iframe>
+                  src="https://online.fliphtml5.com/lakfe/materi_peta_topografi/#p=2"
+                  title="materi_peta_topografi"
+                  seamless="seamless"
+                  scrolling="no"
+                  frameborder="0"
+                  allowtransparency="true"
+                  allowfullscreen="true"></iframe>
             </div>
           </div>
         </div>
