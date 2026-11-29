@@ -335,21 +335,35 @@
       box-shadow: inset 0 1px 0 rgba(255,255,255,.9);
     }
 
-    /* Kartu pengenalan di beranda */
+    /* Kartu pengenalan di beranda: palet konsisten biru dan kuning */
     #page-beranda .grid-3 .info-card {
       position: relative;
       overflow: hidden;
-      border: 1px solid rgba(48,126,169,.18);
-      background: linear-gradient(145deg, #ffffff 0%, #eaf7fd 100%);
+      border: 2px solid #e8b91e;
+      background: linear-gradient(125deg, #d8edfa 0%, #8fc5e6 42%, #f9dc75 100%);
+      box-shadow: 0 13px 28px rgba(11, 59, 92, .16);
     }
 
     #page-beranda .grid-3 .info-card:nth-child(2) {
-      background: linear-gradient(145deg, #ffffff 0%, #fff6d8 100%);
-      border-color: rgba(220,174,35,.28);
+      background: linear-gradient(125deg, #fff2b8 0%, #f8d65e 48%, #eeb72b 100%);
+      border-color: #e4ae16;
+      box-shadow: 0 13px 28px rgba(171, 125, 8, .16);
     }
 
     #page-beranda .grid-3 .info-card:nth-child(3) {
-      background: linear-gradient(145deg, #ffffff 0%, #e5f3fa 58%, #fff4cc 120%);
+      background: linear-gradient(125deg, #fce99a 0%, #e9c64d 43%, #8bbfe0 100%);
+      border-color: #e5b51d;
+      box-shadow: 0 13px 28px rgba(11, 59, 92, .16);
+    }
+
+    #page-beranda .grid-3 .info-card h3 {
+      color: #0b3b5c;
+      font-weight: 900;
+    }
+
+    #page-beranda .grid-3 .info-card p {
+      color: #17364a;
+      font-weight: 600;
     }
 
     #page-beranda .grid-3 .info-card::after {
@@ -360,17 +374,20 @@
       right: -48px;
       top: -52px;
       border-radius: 50%;
-      background: rgba(85,183,232,.12);
+      background: rgba(255, 255, 255, .22);
       pointer-events: none;
-    }
-
-    #page-beranda .grid-3 .info-card:nth-child(2)::after {
-      background: rgba(247,197,43,.16);
     }
 
     #page-beranda .grid-3 .info-card .info-icon {
       position: relative;
       z-index: 1;
+      background: linear-gradient(145deg, #ffffff, #e6f6ff);
+      box-shadow: 0 5px 13px rgba(5, 54, 82, .14);
+    }
+
+    #page-beranda .grid-3 .info-card:hover {
+      transform: translateY(-4px);
+      filter: saturate(1.08);
     }
 
     #page-beranda .grid-3 .info-card .info-icon i {
@@ -1395,6 +1412,42 @@
       margin-bottom: 10px;
     }
 
+    /* Pratinjau folder Google Drive pada halaman Hasil Praktik */
+    .drive-preview {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 190px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.7);
+      border-radius: 15px;
+      background: #ffffff;
+      box-shadow: 0 8px 18px rgba(0,25,45,.14);
+      margin-top: 14px;
+    }
+
+    .drive-preview iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 190px;
+      border: 0;
+      background: #ffffff;
+    }
+
+    /* Semua tombol aksi memakai ikon panah lingkaran yang seragam */
+    .btn {
+      gap: 9px;
+      white-space: normal;
+    }
+
+    .btn i {
+      display: inline-block;
+      flex: 0 0 auto;
+      font-size: 1.08em;
+      line-height: 1;
+      vertical-align: middle;
+    }
+
     /* =========================
        EVALUASI
     ========================= */
@@ -1719,7 +1772,150 @@
 #page-beranda .grid-3 .info-card:nth-child(3) {
   border: 2px solid #f7c52b !important;
 }
-  </style>
+
+
+    /* =========================
+       PENYERAGAMAN GRADASI KARTU
+       Mengikuti palet kartu Beranda: biru muda + kuning
+    ========================= */
+
+    /* CP dan TP */
+    #page-cptp .learning-outcome {
+      /* Biru langit yang jelas menyatu ke kuning hangat, tanpa rona toska/kehijauan */
+      background:
+        radial-gradient(ellipse at 92% 8%, rgba(255,255,255,.30) 0%, rgba(255,255,255,0) 32%),
+        linear-gradient(132deg,
+          #72bce9 0%,
+          #9dceec 27%,
+          #c9def0 46%,
+          #f4e4a4 70%,
+          #f5c94b 100%);
+      border: 2px solid #f6bd22;
+      box-shadow: 0 15px 30px rgba(11,59,92,.15);
+      color: #083653;
+    }
+
+    /* Kartu kedua memakai gradasi kuning yang lebih kaya dan tetap senada */
+    #page-cptp .learning-outcome:nth-of-type(3) {
+      background:
+        radial-gradient(ellipse at 92% 8%, rgba(255,255,255,.28) 0%, rgba(255,255,255,0) 32%),
+        linear-gradient(132deg,
+          #fff1a8 0%,
+          #ffe486 34%,
+          #ffd65c 68%,
+          #f5bd2d 100%);
+      border-color: #f2b91e;
+    }
+
+    #page-cptp .learning-outcome h3 {
+      color: #073653 !important;
+      text-shadow: none;
+      font-weight: 800;
+    }
+
+    #page-cptp .learning-outcome p,
+    #page-cptp .learning-outcome li {
+      color: #123e59 !important;
+      text-shadow: none;
+      font-weight: 500;
+    }
+
+    /* Keterangan/template laporan praktik */
+    #page-jobsheet .job-intro {
+      background: linear-gradient(118deg, #a9d9f2 0%, #c9e5e8 48%, #f5df83 100%);
+      border: 2px solid #f5bd19;
+      box-shadow: 0 14px 28px rgba(11,59,92,.14);
+    }
+
+    #page-jobsheet .job-intro::after {
+      background: rgba(255, 207, 57, .25);
+    }
+
+    #page-jobsheet .job-intro h3 {
+      color: #083b5c;
+      text-shadow: none;
+    }
+
+    #page-jobsheet .job-intro p {
+      color: #173f59;
+      text-shadow: none;
+    }
+
+    /* Bahan pendukung */
+    #page-pendukung .support-card {
+      background: linear-gradient(118deg, #a9d9f2 0%, #c9e5e8 48%, #f5df83 100%);
+      border: 2px solid #f5bd19;
+      box-shadow: 0 13px 28px rgba(11,59,92,.14);
+    }
+
+    #page-pendukung .support-card:nth-child(2) {
+      background: linear-gradient(118deg, #fff0a8 0%, #ffdf70 52%, #f4bd28 100%);
+    }
+
+    #page-pendukung .support-card:nth-child(3) {
+      background: linear-gradient(118deg, #b7def3 0%, #d7e8d8 50%, #f7df8a 100%);
+    }
+
+    #page-pendukung .support-card h3 {
+      color: #083b5c;
+    }
+
+    #page-pendukung .support-card p {
+      color: #173f59;
+    }
+
+    #page-pendukung .support-card .info-icon {
+      background: rgba(255,255,255,.88);
+      color: #07527e;
+      border: 1px solid rgba(255,255,255,.9);
+    }
+
+    #page-pendukung .support-card .btn {
+      background: linear-gradient(135deg, #0b4d75, #176fa8);
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,.75);
+    }
+
+  
+    /* REVISI FINAL GRADASI CP DAN TP */
+    #page-cptp .learning-outcome:nth-of-type(2) {
+      background:
+        radial-gradient(circle at 92% 12%, rgba(255,255,255,.24) 0 12%, transparent 12.5%),
+        linear-gradient(125deg, #0b3b5c 0%, #176fa8 48%, #8fc9ed 100%) !important;
+      border: 2px solid #f6c52b !important;
+      box-shadow: 0 14px 30px rgba(11,59,92,.18) !important;
+    }
+
+    #page-cptp .learning-outcome:nth-of-type(3) {
+      background:
+        radial-gradient(circle at 92% 12%, rgba(255,255,255,.25) 0 12%, transparent 12.5%),
+        linear-gradient(125deg, #a9d9f2 0%, #c9e5e8 42%, #f7e7a0 72%, #f5c943 100%) !important;
+      border: 2px solid #f6c52b !important;
+      box-shadow: 0 14px 30px rgba(11,59,92,.16) !important;
+    }
+
+    #page-cptp .learning-outcome h3 {
+      color: #073653 !important;
+      text-shadow: none !important;
+      font-weight: 800 !important;
+    }
+
+    #page-cptp .learning-outcome p,
+    #page-cptp .learning-outcome li {
+      color: #123e59 !important;
+      text-shadow: none !important;
+      font-weight: 500 !important;
+    }
+
+
+    /* REVISI: teks pada kartu Capaian Pembelajaran dibuat putih agar kontras */
+    #page-cptp .learning-outcome:nth-of-type(2) h3,
+    #page-cptp .learning-outcome:nth-of-type(2) p {
+      color: #ffffff !important;
+      text-shadow: 0 1px 2px rgba(0, 35, 60, .22) !important;
+    }
+
+</style>
 </head>
 
 <body>
@@ -1831,12 +2027,10 @@
 
             <div class="hero-actions">
               <button class="btn" onclick="showPage('cptp')">
-                MULAI PEMBELAJARAN →
-              </button>
+                MULAI PEMBELAJARAN <i class="bi bi-arrow-right-circle-fill" aria-hidden="true"></i></button>
 
               <button class="btn btn-white" onclick="showPage('materi')">
-                BUKA MATERI
-              </button>
+                BUKA MATERI <i class="bi bi-arrow-right-circle-fill" aria-hidden="true"></i></button>
             </div>
           </div>
         </div>
@@ -2106,7 +2300,7 @@
                   allowfullscreen="true"></iframe>
             </div>
             <div class="flipbook-download">
-              <a class="btn btn-blue" href="materi_dasar.pdf" download="Materi_Dasar_Pengukuran_dan_Survei.pdf">⬇ DOWNLOAD PDF MATERI DASAR</a>
+              <a class="btn btn-blue" href="materi_dasar.pdf" download="Materi_Dasar_Pengukuran_dan_Survei.pdf">DOWNLOAD PDF MATERI DASAR <i class="bi bi-arrow-right-circle-fill" aria-hidden="true"></i></a>
             </div>
           </div>
         </div>
@@ -2132,7 +2326,7 @@
                   allowfullscreen="true"></iframe>
             </div>
             <div class="flipbook-download">
-              <a class="btn btn-blue" href="template_jobsheet.pdf" download="Jobsheet_Praktik_Pengukuran_Poligon_Tertutup.pdf">⬇ DOWNLOAD PDF JOBSHEET</a>
+              <a class="btn btn-blue" href="template_jobsheet.pdf" download="Jobsheet_Praktik_Pengukuran_Poligon_Tertutup.pdf">DOWNLOAD PDF JOBSHEET <i class="bi bi-arrow-right-circle-fill" aria-hidden="true"></i></a>
             </div>
           </div>
         </div>
@@ -2158,7 +2352,7 @@
                   allowfullscreen="true"></iframe>
             </div>
             <div class="flipbook-download">
-              <a class="btn btn-blue" href="materi_peta_topografi.pdf" download="Materi_Peta_Topografi.pdf">⬇ DOWNLOAD PDF PETA TOPOGRAFI</a>
+              <a class="btn btn-blue" href="materi_peta_topografi.pdf" download="Materi_Peta_Topografi.pdf">DOWNLOAD PDF PETA TOPOGRAFI <i class="bi bi-arrow-right-circle-fill" aria-hidden="true"></i></a>
             </div>
           </div>
         </div>
@@ -2194,11 +2388,9 @@
           </p>
           <div class="job-template-actions">
             <a class="btn" href="template_laporan_praktik.pdf" target="_blank" rel="noopener">
-              BACA LAPORAN PRAKTIK ↗
-            </a>
+              BACA LAPORAN PRAKTIK <i class="bi bi-arrow-right-circle-fill" aria-hidden="true"></i></a>
             <a class="btn btn-blue" href="template_laporan_praktik.docx" download="template_laporan_praktik.docx">
-              ⬇ DOWNLOAD LAPORAN PRAKTIK
-            </a>
+              DOWNLOAD LAPORAN PRAKTIK <i class="bi bi-arrow-right-circle-fill" aria-hidden="true"></i></a>
           </div>
         </div>
 
@@ -2227,8 +2419,7 @@
               dan pembahasan kegiatan kelompok.
             </p>
             <a class="btn" href="https://forms.gle/KW5SuXv5U8aA9gH4A" target="_blank" rel="noopener">
-              KUMPULKAN LAPORAN →
-            </a>
+              KUMPULKAN LAPORAN <i class="bi bi-arrow-right-circle-fill" aria-hidden="true"></i></a>
           </div>
 
           <div class="task-card">
@@ -2240,8 +2431,7 @@
               data pengukuran yang telah diperiksa.
             </p>
             <a class="btn" href="https://forms.gle/LFehhegDLmG4LEqX8" target="_blank" rel="noopener">
-              KUMPULKAN PETA →
-            </a>
+              KUMPULKAN PETA <i class="bi bi-arrow-right-circle-fill" aria-hidden="true"></i></a>
           </div>
 
         </div>
@@ -2272,8 +2462,7 @@
             <a class="btn btn-blue"
                href="Lembar%20Observasi%20Siswa.pdf"
                target="_blank" rel="noopener">
-              BUKA LEMBAR OBSERVASI ↗
-            </a>
+              BUKA LEMBAR OBSERVASI <i class="bi bi-arrow-right-circle-fill" aria-hidden="true"></i></a>
           </div>
 
           <div class="support-card">
@@ -2286,8 +2475,7 @@
             <a class="btn btn-blue"
                href="https://drive.google.com/drive/folders/1QByIybZ7SaebQQpEjDb2KLpQzJ7rC94z"
                target="_blank" rel="noopener">
-              AKSES ARCGIS ↗
-            </a>
+              AKSES ARCGIS <i class="bi bi-arrow-right-circle-fill" aria-hidden="true"></i></a>
           </div>
 
           <div class="support-card">
@@ -2299,8 +2487,7 @@
               pemahaman selama proyek.
             </p>
             <button class="btn btn-blue" onclick="showPage('materi')">
-              BUKA MATERI →
-            </button>
+              BUKA MATERI <i class="bi bi-arrow-right-circle-fill" aria-hidden="true"></i></button>
           </div>
 
         </div>
@@ -2328,14 +2515,16 @@
               Dokumentasi laporan kelompok yang telah diselesaikan
               selama kegiatan proyek pengukuran poligon tertutup.
             </p>
-            <div class="result-placeholder">
-              <span><i class="bi bi-file-earmark-pdf"></i></span>
-              Buka folder untuk melihat hasil laporan praktik.
+            <div class="drive-preview">
+              <iframe
+                src="https://drive.google.com/embeddedfolderview?id=16gTAiAMEr4TMcJ43w3vI8L-c3yca0cdjHoLup3LLMQ83_dJYVUTgVH0Qf5MqXQ0XDiipZSRj#grid"
+                title="Pratinjau folder hasil laporan praktik di Google Drive"
+                loading="lazy"
+                allow="autoplay"></iframe>
             </div>
             <div style="margin-top:15px">
               <a class="btn btn-blue" href="https://drive.google.com/drive/folders/16gTAiAMEr4TMcJ43w3vI8L-c3yca0cdjHoLup3LLMQ83_dJYVUTgVH0Qf5MqXQ0XDiipZSRj?usp=sharing" target="_blank" rel="noopener">
-                LIHAT HASIL LAPORAN PRAKTIK ↗
-              </a>
+                LIHAT HASIL LAPORAN PRAKTIK <i class="bi bi-arrow-right-circle-fill" aria-hidden="true"></i></a>
             </div>
           </div>
 
@@ -2346,14 +2535,16 @@
               Dokumentasi peta elevasi berwarna dan peta kontur
               hasil pengolahan data menggunakan ArcGIS.
             </p>
-            <div class="result-placeholder">
-              <span><i class="bi bi-globe2"></i></span>
-              Buka folder untuk melihat hasil peta topografi.
+            <div class="drive-preview">
+              <iframe
+                src="https://drive.google.com/embeddedfolderview?id=18E659Wb-JjfJBeZQ4ZUuXu-Qf836N1UyiPcK1XNCBgWdF6lVm34nExz8LHO2NcQ_TX-pTsPz#grid"
+                title="Pratinjau folder hasil peta topografi digital di Google Drive"
+                loading="lazy"
+                allow="autoplay"></iframe>
             </div>
             <div style="margin-top:15px">
               <a class="btn btn-blue" href="https://drive.google.com/drive/folders/18E659Wb-JjfJBeZQ4ZUuXu-Qf836N1UyiPcK1XNCBgWdF6lVm34nExz8LHO2NcQ_TX-pTsPz?usp=sharing" target="_blank" rel="noopener">
-                LIHAT HASIL PETA ↗
-              </a>
+                LIHAT HASIL PETA <i class="bi bi-arrow-right-circle-fill" aria-hidden="true"></i></a>
             </div>
           </div>
 
@@ -2402,7 +2593,7 @@
             ditingkatkan pada kegiatan berikutnya.
           </p>
           <a class="btn" href="https://forms.gle/Jin4C8nuhCDekEBp9" target="_blank" rel="noopener noreferrer">
-            ISI FORMULIR REFLEKSI <i class="bi bi-arrow-up-right-circle-fill" aria-hidden="true"></i>
+            ISI FORMULIR REFLEKSI <i class="bi bi-arrow-right-circle-fill" aria-hidden="true"></i>
           </a>
         </div>
 
