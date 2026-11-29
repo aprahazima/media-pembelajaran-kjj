@@ -1,1689 +1,2610 @@
 <!DOCTYPE html>
 <html lang="id">
- <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width,initial-scale=1" name="viewport"/>
-  <title>
-   Media Pembelajaran Digital KJJ
-  </title>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b3b5c">
+  <title>Digital KJJ | Media Pembelajaran Konstruksi Jalan dan Jembatan</title>
+
+  <!-- PDF.js untuk menampilkan PDF dalam bentuk flipbook -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
   <style>
-   :root {
-    --navy:#0b3b5c;
-    --blue:#176fa8;
-    --blue2:#55b7e8;
-    --yellow:#f7c52b;
-    --yellow2:#ffe98a;
-    --ink:#17364a;
-    --muted:#557084;
-    --white:#fff;
-    --soft:#edf7fc;
-    --shadow:0 12px 32px rgba(11,59,92,.13);
-}
-
-* {
-    box-sizing:border-box;
-}
-
-html {
-    scroll-behavior:smooth;
-}
-
-body {
-    width: 100%;
-    max-width: 100%;
-    overflow-x: hidden;
-}
-
-body {
-    margin:0;
-    font-family:Arial,Helvetica,sans-serif;
-    color:var(--ink);
-    background:#eaf5fb;
-}
-
-a {
-    text-decoration:none;
-    color:inherit;
-}
-
-.nav {
-    position:sticky;
-    top:0;
-    z-index:50;
-    background:rgba(8,48,75,.97);
-    color:#fff;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:16px;
-    padding:12px 22px;
-    box-shadow:0 4px 18px rgba(0,0,0,.12);
-}
-
-.logo {
-    font-size:24px;
-    font-weight:900;
-    letter-spacing:.5px;
-    white-space:nowrap;
-}
-
-.logo span {
-    color:var(--yellow);
-}
-
-.links {
-    display:flex;
-    gap:16px;
-    flex-wrap:nowrap;
-    justify-content:flex-end;
-}
-
-.links a {
-    font-size:12px;
-    font-weight:800;
-    padding:7px 0;
-    color:#fff;
-    border-bottom:3px solid transparent;
-}
-
-.links a:hover {
-    color:var(--yellow);
-    border-color:var(--yellow);
-}
-
-.container {
-    max-width:1180px;
-    margin:auto;
-    padding:0 28px;
-}
-
-section {
-    padding:70px 0;
-    position:relative;
-    overflow:hidden;
-}
-
-.grid {
-    display:grid;
-    grid-template-columns:1.1fr .9fr;
-    gap:50px;
-    align-items:center;
-}
-
-.hero {
-    position: relative;
-    width: 100%;
-    min-height: calc(100vh - 70px);
-    max-width: 100%;
-    overflow: hidden;
-
-    display: flex;
-    align-items: center;
-
-    background: linear-gradient(
-        135deg,
-        #063a5a 0%,
-        #176fa8 55%,
-        #5bbce9 100%
-    );
-
-    color: #fff;
-}
-
-.hero:after {
-    content:"";
-    position:absolute;
-    width:420px;
-    height:420px;
-    border-radius:50%;
-    right:-130px;
-    bottom:-190px;
-    background:linear-gradient(135deg,rgba(247,197,43,.9),rgba(255,233,138,.12));
-    filter:blur(1px);
-}
-
-.hero-card {
-    width: 100%;
-    height: 420px;
-
-    overflow: hidden;
-
-    border-radius: 24px;
-
-    border: 2px solid rgba(255, 255, 255, 0.35);
-
-    background: rgba(255, 255, 255, 0.12);
-
-    box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.12);
-}
-
-.hero-card img {
-    width: 100%;
-    height: 100%;
-
-    display: block;
-
-    object-fit: cover;
-}
-
-.kicker {
-    font-size:13px;
-    font-weight:900;
-    letter-spacing:1.6px;
-    color:var(--yellow2);
-}
-
-h1 {
-    font-size:48px;
-    line-height:1.02;
-    margin:12px 0 15px;
-}
-
-h1 span {
-    color:var(--yellow);
-}
-
-.hero h2 {
-    font-size:21px;
-    line-height:1.45;
-    margin:0 0 15px;
-}
-
-.hero p {
-    max-width:720px;
-    color:#e9f7ff;
-    line-height:1.75;
-}
-
-.btn {
-    display:inline-block;
-    background:var(--yellow);
-    color:var(--navy);
-    padding:13px 20px;
-    border-radius:24px;
-    font-size:13px;
-    font-weight:900;
-    margin:8px 8px 0 0;
-    box-shadow:0 6px 16px rgba(0,0,0,.12);
-    transition:.2s;
-}
-
-.btn:hover {
-    transform:translateY(-2px);
-}
-
-.btn.secondary {
-    background:#fff;
-    color:var(--navy);
-}
-
-.btn.blue {
-    background:var(--blue);
-    color:#fff;
-}
-
-.btn.dark {
-    background:var(--navy);
-    color:#fff;
-}
-
-.visual {
-    min-height:330px;
-    border-radius:28px;
-    border:2px solid rgba(255,255,255,.4);
-    background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.06));
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    text-align:center;
-    padding:35px;
-    font-weight:900;
-    font-size:24px;
-    line-height:1.35;
-    box-shadow:0 18px 45px rgba(0,0,0,.15);
-    backdrop-filter:blur(5px);
-}
-
-.title {
-    font-size:32px;
-    margin:0 0 9px;
-    color:var(--navy);
-}
-
-.line {
-    width:70px;
-    height:5px;
-    border-radius:5px;
-    background:linear-gradient(90deg,var(--yellow),var(--blue2));
-    margin-bottom:28px;
-}
-
-.intro {
-    max-width:850px;
-    color:var(--muted);
-    line-height:1.7;
-}
-
-.media {
-    background:linear-gradient(180deg,#dff4ff 0%,#b9e4f8 48%,#e6f8ff 100%);
-}
-
-.cards {
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:20px;
-}
-
-.card {
-    background:rgba(255,255,255,.86);
-    border:1px solid rgba(255,255,255,.8);
-    border-radius:20px;
-    padding:25px;
-    box-shadow:var(--shadow);
-    backdrop-filter:blur(4px);
-}
-
-.card .icon {
-    font-size:32px;
-}
-
-.card h3 {
-    color:var(--navy);
-    margin:12px 0 8px;
-}
-
-.card p {
-    color:var(--muted);
-    line-height:1.65;
-    margin:0 0 12px;
-}
-
-.materials {
-    background:linear-gradient(135deg,#fff7c9 0%,#ffe37a 45%,#f6c62e 100%);
-}
-
-.material-grid {
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:20px;
-}
-
-.material-card {
-    background:rgba(255,255,255,.86);
-    border-radius:20px;
-    padding:24px;
-    box-shadow:var(--shadow);
-}
-
-.material-card h3 {
-    margin:10px 0;
-    color:var(--navy);
-}
-
-.material-card p {
-    color:var(--muted);
-    line-height:1.65;
-}
-
-.badge {
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    width:48px;
-    height:48px;
-    border-radius:14px;
-    background:var(--navy);
-    color:#fff;
-    font-weight:900;
-}
-
-.pdf-section {
-    background:linear-gradient(180deg,#eaf7fd,#cdeafa 55%,#a8d9f0);
-}
-
-.pdf-card {
-    overflow:hidden;
-    border-radius:22px;
-    background:#fff;
-    box-shadow:var(--shadow);
-    border:1px solid rgba(11,59,92,.08);
-    margin-bottom:25px;
-}
-
-.pdf-head {
-    padding:22px 25px;
-    background:linear-gradient(100deg,#0b3b5c,#176fa8);
-    color:#fff;
-}
-
-.pdf-head h3 {
-    margin:0 0 7px;
-}
-
-.pdf-head p {
-    margin:0;
-    color:#dff4ff;
-    line-height:1.55;
-}
-
-.pdf-viewer {
-    height:720px;
-    background:#dfeaf0;
-}
-
-.pdf-viewer iframe {
-    width:100%;
-    height:100%;
-    border:0;
-}
-
-.pdf-actions {
-    padding:16px 22px;
-    background:#f8fbfd;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:15px;
-}
-
-.pdf-actions p {
-    margin:0;
-    color:var(--muted);
-    font-size:13px;
-}
-
-.template {
-    background:linear-gradient(135deg,#f6c62e,#ffe98a 45%,#fff4bb);
-}
-
-.template-box {
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:25px;
-}
-
-.action-card {
-    background:rgba(255,255,255,.9);
-    border-radius:22px;
-    padding:28px;
-    box-shadow:var(--shadow);
-}
-
-.action-card h3 {
-    color:var(--navy);
-    margin-top:0;
-}
-
-.action-card p {
-    color:var(--muted);
-    line-height:1.65;
-}
-
-.submit {
-    background:linear-gradient(135deg,#0b3b5c,#176fa8 55%,#55b7e8);
-    color:#fff;
-}
-
-.submit .title {
-    color:#fff;
-}
-
-.submit .line {
-    background:linear-gradient(90deg,var(--yellow),#fff);
-}
-
-.submit-grid {
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:22px;
-}
-
-.submit-card {
-    background:rgba(255,255,255,.12);
-    border:1px solid rgba(255,255,255,.25);
-    border-radius:22px;
-    padding:28px;
-    backdrop-filter:blur(5px);
-}
-
-.submit-card h3 {
-    margin-top:0;
-    color:var(--yellow2);
-}
-
-.submit-card p {
-    color:#e8f7ff;
-    line-height:1.65;
-}
-
-.support {
-    background:linear-gradient(180deg,#fff3a7,#ffe47b 55%,#f7c52b);
-}
-
-.support-grid {
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:22px;
-}
-
-.support-card {
-    background:rgba(255,255,255,.88);
-    padding:27px;
-    border-radius:22px;
-    box-shadow:var(--shadow);
-}
-
-.support-card h3 {
-    color:var(--navy);
-}
-
-.support-card p {
-    color:var(--muted);
-    line-height:1.65;
-}
-
-.results {
-    background:linear-gradient(135deg,#d8f1fc 0%,#65bee8 52%,#176fa8 100%);
-}
-
-.result-grid {
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:24px;
-}
-
-.result-card {
-    background:rgba(255,255,255,.88);
-    border-radius:24px;
-    padding:30px;
-    box-shadow:var(--shadow);
-}
-
-.result-card .result-icon {
-    font-size:42px;
-}
-
-.result-card h3 {
-    color:var(--navy);
-    margin:10px 0;
-}
-
-.result-card p {
-    color:var(--muted);
-    line-height:1.65;
-}
-
-.public-note {
-    margin-top:25px;
-    background:rgba(255,255,255,.6);
-    border-left:6px solid var(--yellow);
-    padding:18px 20px;
-    border-radius:12px;
-    color:var(--navy);
-    line-height:1.6;
-}
-
-.eval {
-    background:linear-gradient(135deg,#083450,#176fa8 65%,#f0b91f);
-    color:#fff;
-    text-align:center;
-}
-
-.eval .title {
-    color:#fff;
-}
-
-.eval p {
-    max-width:720px;
-    margin:auto;
-    color:#e8f7ff;
-    line-height:1.7;
-}
-
-.footer {
-    background:#06263b;
-    color:#fff;
-    text-align:center;
-    padding:25px;
-    font-size:13px;
-}
-
-.footer strong {
-    color:var(--yellow);
-}
-
-@media(max-width:900px) {
-    .nav {
-        align-items:flex-start;
-        flex-direction:column;
+    :root {
+      --navy: #0b3b5c;
+      --navy-dark: #072b43;
+      --blue: #176fa8;
+      --blue-light: #55b7e8;
+      --yellow: #f7c52b;
+      --yellow-light: #ffe98a;
+      --ink: #17364a;
+      --muted: #607b8d;
+      --white: #ffffff;
+      --soft: #edf7fc;
+      --border: #dceaf2;
+      --shadow: 0 10px 30px rgba(11,59,92,.10);
     }
-    .links {
-        justify-content:flex-start;
-    }
-    .grid,.template-box,.submit-grid,.support-grid,.result-grid {
-        grid-template-columns:1fr;
-    }
-    .cards,.material-grid {
-        grid-template-columns:1fr;
-    }
-    .pdf-viewer {
-        height:620px;
-    }
-    h1 {
-        font-size:38px;
-    }
-    .container {
-        padding:0 18px;
-    }
-}
 
-@media(max-width:560px) {
-    .links {
-        gap:10px;
+    * {
+      box-sizing: border-box;
     }
-    .links a {
-        font-size:12px;
-    }
-    .hero {
-        padding-top:55px;
-    }
-    .visual {
-        min-height:230px;
-    }
-    .pdf-viewer {
-        height:520px;
-    }
-    .pdf-actions {
-        flex-direction:column;
-        align-items:flex-start;
-    }
-}
 
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: #f2f7fb;
+      min-height: 100vh;
+    }
+
+    button, a {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
     /* =========================
-       ALUR PEMBELAJARAN
-       ========================= */
-    .flow {
-      background:
-        radial-gradient(circle at 8% 15%, rgba(247, 197, 43, .28), transparent 24%),
-        radial-gradient(circle at 92% 20%, rgba(23, 111, 168, .22), transparent 25%),
-        radial-gradient(circle at 55% 95%, rgba(85, 183, 232, .26), transparent 28%),
-        linear-gradient(135deg, #f4fbff 0%, #d8effa 42%, #b7dff2 72%, #eef9fd 100%);
+       SIDEBAR
+    ========================= */
+
+    .sidebar {
+      width: 265px;
+      height: 100vh;
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 100;
+      background: linear-gradient(180deg, var(--navy-dark), var(--navy), #145b83);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 5px 0 25px rgba(7,43,67,.13);
+      overflow-y: auto;
     }
 
-    .flow-intro {
-      max-width: 900px;
-      color: var(--muted);
-      line-height: 1.7;
-      margin-bottom: 30px;
+    .brand {
+      padding: 27px 22px 24px;
+      border-bottom: 1px solid rgba(255,255,255,.13);
     }
 
-    .flow-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-    }
-
-    .flow-card {
-      position: relative;
-      overflow: hidden;
-      border-radius: 20px;
-      padding: 24px 20px;
-      box-shadow: 0 12px 32px rgba(11, 59, 92, .12);
-      border: 1px solid rgba(255, 255, 255, .85);
-      transition: transform .2s ease, box-shadow .2s ease;
-    }
-
-    .flow-card::after {
-      content: "";
-      position: absolute;
-      width: 120px;
-      height: 120px;
-      border-radius: 50%;
-      right: -55px;
-      bottom: -60px;
-      opacity: .35;
-      pointer-events: none;
-    }
-
-    /* Variasi warna tetap dalam tema biru-kuning */
-    .flow-card:nth-child(1),
-    .flow-card:nth-child(5) {
-      background: linear-gradient(145deg, #ffffff 0%, #e4f4fc 100%);
-    }
-
-    .flow-card:nth-child(1)::after,
-    .flow-card:nth-child(5)::after {
-      background: #55b7e8;
-    }
-
-    .flow-card:nth-child(2),
-    .flow-card:nth-child(6) {
-      background: linear-gradient(145deg, #fffef5 0%, #fff0a8 100%);
-    }
-
-    .flow-card:nth-child(2)::after,
-    .flow-card:nth-child(6)::after {
-      background: #f7c52b;
-    }
-
-    .flow-card:nth-child(3),
-    .flow-card:nth-child(7) {
-      background: linear-gradient(145deg, #ffffff 0%, #d4f0fb 100%);
-    }
-
-    .flow-card:nth-child(3)::after,
-    .flow-card:nth-child(7)::after {
-      background: #176fa8;
-    }
-
-    .flow-card:nth-child(4),
-    .flow-card:nth-child(8) {
-      background: linear-gradient(145deg, #fffdf0 0%, #ffe58a 100%);
-    }
-
-    .flow-card:nth-child(4)::after,
-    .flow-card:nth-child(8)::after {
-      background: #55b7e8;
-    }
-
-    .flow-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 18px 38px rgba(11, 59, 92, .18);
-    }
-
-    .flow-number {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--navy), var(--blue));
-      color: #fff;
+    .brand-name {
+      font-size: 25px;
       font-weight: 900;
-      margin-bottom: 14px;
-      position: relative;
-      z-index: 1;
+      letter-spacing: 1px;
     }
 
-    .flow-card h3,
-    .flow-card p,
-    .flow-card .mini-btn {
-      position: relative;
-      z-index: 1;
+    .brand-name span {
+      color: var(--yellow);
     }
 
-    .flow-card h3 {
-      margin: 0 0 8px;
+    .brand-caption {
+      margin-top: 8px;
+      color: #c8e8f8;
+      font-size: 11px;
+      line-height: 1.5;
+      letter-spacing: .7px;
+    }
+
+    .nav-label {
+      padding: 23px 22px 10px;
+      color: #9ec8df;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .nav-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 0 12px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      width: 100%;
+      padding: 12px 14px;
+      border: 0;
+      border-radius: 11px;
+      background: transparent;
+      color: #e5f3fa;
+      text-align: left;
+      font-size: 13px;
+      font-weight: 700;
+      transition: .2s ease;
+    }
+
+    .nav-item:hover {
+      background: rgba(255,255,255,.11);
+      color: var(--yellow-light);
+    }
+
+    .nav-item.active {
+      color: var(--navy);
+      background: var(--yellow);
+      box-shadow: 0 5px 15px rgba(0,0,0,.13);
+    }
+
+    .nav-icon {
+      width: 23px;
+      text-align: center;
+      font-size: 17px;
+    }
+
+    .sidebar-bottom {
+      margin-top: auto;
+      padding: 20px 20px 23px;
+      border-top: 1px solid rgba(255,255,255,.13);
+      color: #c8e8f8;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .sidebar-bottom strong {
+      color: var(--yellow);
+    }
+
+    /* =========================
+       MAIN AREA
+    ========================= */
+
+    .main {
+      margin-left: 265px;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      height: 68px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255,255,255,.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 35px;
+    }
+
+    .topbar-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .topbar-tag {
+      padding: 8px 13px;
+      background: #fff5c8;
+      color: #755900;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .mobile-menu {
+      display: none;
+      border: 0;
+      background: var(--navy);
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      font-size: 20px;
+    }
+
+    .content {
+      max-width: 1450px;
+      margin: auto;
+      padding: 35px;
+    }
+
+    .page {
+      display: none;
+      animation: pageIn .35s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes pageIn {
+      from {
+        opacity: 0;
+        transform: translateY(9px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page-heading {
+      margin-bottom: 27px;
+    }
+
+    .eyebrow {
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .page-title {
+      margin: 0;
+      color: var(--navy);
+      font-size: clamp(25px, 3vw, 34px);
+      line-height: 1.2;
+    }
+
+    .page-description {
+      max-width: 850px;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 14px;
+      margin-top: 12px;
+    }
+
+    .section-line {
+      width: 68px;
+      height: 5px;
+      border-radius: 10px;
+      background: linear-gradient(90deg,var(--yellow),var(--blue-light));
+      margin-top: 17px;
+    }
+
+    /* =========================
+       GENERAL COMPONENTS
+    ========================= */
+
+    .panel {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 19px;
+      padding: 25px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel h3 {
+      margin: 0 0 12px;
       color: var(--navy);
       font-size: 18px;
     }
 
-    .flow-card p {
-      margin: 0;
+    .panel p {
       color: var(--muted);
-      line-height: 1.6;
-      font-size: 14px;
+      font-size: 13px;
+      line-height: 1.75;
     }
 
-    .flow-card .mini-btn {
-      display: inline-block;
-      margin-top: 15px;
-      padding: 9px 13px;
-      border-radius: 18px;
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: 18px;
+    }
+
+    .info-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      padding: 23px;
+      box-shadow: var(--shadow);
+      transition: .2s ease;
+    }
+
+    .info-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px rgba(11,59,92,.13);
+    }
+
+    .info-icon {
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      background: #e7f5fc;
+      font-size: 23px;
+      margin-bottom: 15px;
+    }
+
+    .info-card h3 {
+      margin: 0 0 9px;
+      color: var(--navy);
+      font-size: 16px;
+    }
+
+    .info-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      border-radius: 25px;
+      padding: 12px 19px;
       background: var(--yellow);
       color: var(--navy);
       font-size: 12px;
       font-weight: 900;
-      box-shadow: 0 5px 12px rgba(11, 59, 92, .10);
+      transition: .2s ease;
     }
 
-    .flow-final {
-      margin-top: 24px;
-      padding: 24px 28px;
-      border-radius: 22px;
-      background: linear-gradient(135deg, var(--navy), var(--blue));
-      color: #fff;
-      box-shadow: var(--shadow);
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 15px rgba(0,0,0,.12);
     }
 
-    .flow-final h3 {
-      margin: 0 0 8px;
-      color: var(--yellow2);
-    }
-
-    .flow-final p {
-      margin: 0;
-      color: #e8f7ff;
-      line-height: 1.65;
-    }
-
-    .support-grid.three {
-      grid-template-columns: repeat(3, 1fr);
-    }
-
-    /* Mobile navigation */
-    .menu-toggle {
-      display: none;
-      border: 0;
-      background: transparent;
-      color: #fff;
-      font-size: 25px;
-      cursor: pointer;
-      padding: 4px 6px;
-    }
-
-    .nav-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* CP & TP */
-    .cptp {
-      background: linear-gradient(135deg, #f7fbfd 0%, #dff2fb 55%, #b9e4f8 100%);
-    }
-
-    .cptp-wrap {
-      max-width: 1050px;
-      margin: 0 auto;
-    }
-
-    .cptp-tabs {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      margin: 25px 0 20px;
-      flex-wrap: wrap;
-    }
-
-    .cptp-tab {
-      border: 2px solid var(--blue);
-      background: #fff;
-      color: var(--navy);
-      padding: 12px 24px;
-      border-radius: 30px;
-      font-size: 14px;
-      font-weight: 900;
-      cursor: pointer;
-      transition: .2s;
-    }
-
-    .cptp-tab:hover,
-    .cptp-tab.active {
+    .btn-blue {
       background: var(--blue);
-      color: #fff;
+      color: white;
     }
 
-    .cptp-content {
-      background: rgba(255,255,255,.92);
-      border-radius: 24px;
-      padding: 32px;
-      min-height: 260px;
+    .btn-white {
+      background: white;
+      color: var(--navy);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--blue);
+      color: var(--blue);
+    }
+
+    .note {
+      background: #fff8d9;
+      border-left: 5px solid var(--yellow);
+      border-radius: 10px;
+      padding: 17px 19px;
+      color: #67551a;
+      font-size: 13px;
+      line-height: 1.7;
+      margin-top: 20px;
+    }
+
+    /* =========================
+       BERANDA
+    ========================= */
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 25px;
+      padding: 48px;
+      color: white;
+      background:
+        radial-gradient(circle at 90% 15%,rgba(247,197,43,.25),transparent 23%),
+        linear-gradient(125deg,#07314d,#176fa8 65%,#55b7e8);
+      box-shadow: 0 18px 40px rgba(11,59,92,.16);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      right: -100px;
+      bottom: -160px;
+      border-radius: 50%;
+      background: rgba(247,197,43,.22);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+    }
+
+    .hero-kicker {
+      color: var(--yellow-light);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1.7px;
+      line-height: 1.8;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px,5vw,55px);
+      line-height: 1.06;
+      margin: 17px 0;
+      letter-spacing: -.8px;
+    }
+
+    .hero h1 span {
+      color: var(--yellow);
+    }
+
+    .hero h2 {
+      font-size: 19px;
+      line-height: 1.5;
+      margin: 0 0 13px;
+      color: #e8f7ff;
+    }
+
+    .hero p {
+      max-width: 690px;
+      color: #d9effa;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      margin-top: 25px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .welcome-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 20px;
+      margin-top: 22px;
+    }
+
+    .welcome-highlight {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 23px;
       box-shadow: var(--shadow);
     }
 
-    .cptp-panel {
-      display: none;
-    }
-
-    .cptp-panel.active {
-      display: block;
-    }
-
-    .cptp-panel h3 {
-      margin: 0 0 12px;
+    .welcome-highlight h3 {
       color: var(--navy);
-      font-size: 24px;
+      margin: 0 0 10px;
+      font-size: 17px;
     }
 
-    .cptp-panel p,
-    .cptp-panel ol {
+    .welcome-highlight p {
       color: var(--muted);
+      font-size: 13px;
       line-height: 1.75;
+      margin: 0;
     }
 
-    .cptp-panel ol {
-      margin: 0;
+    .welcome-stat {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 12px;
+    }
+
+    .stat-box {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-number {
+      color: var(--blue);
+      font-size: 27px;
+      font-weight: 900;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.5;
+      margin-top: 5px;
+    }
+
+    /* =========================
+       CP DAN TP
+    ========================= */
+
+    .learning-outcome {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 19px;
+      padding: 27px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .learning-outcome h3 {
+      color: var(--navy);
+      margin: 0 0 13px;
+      font-size: 19px;
+    }
+
+    .learning-outcome p,
+    .learning-outcome li {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .learning-outcome ol {
       padding-left: 22px;
     }
 
-    /* Video cards: video is visible immediately */
-    .video-card {
-      overflow: hidden;
-      padding: 0;
+    .learning-outcome li {
+      padding: 3px 0;
     }
+
+    /* =========================
+       ALUR PEMBELAJARAN
+    ========================= */
+
+    .flow-list {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 17px;
+    }
+
+    .flow-item {
+      position: relative;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .flow-item-top {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .flow-number {
+      min-width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      background: linear-gradient(135deg,var(--navy),var(--blue));
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .flow-item h3 {
+      color: var(--navy);
+      font-size: 15px;
+      margin: 2px 0 8px;
+    }
+
+    .flow-item p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .flow-meetings {
+      margin-top: 23px;
+      background: linear-gradient(120deg,var(--navy),var(--blue));
+      color: white;
+      border-radius: 18px;
+      padding: 25px;
+    }
+
+    .flow-meetings h3 {
+      color: var(--yellow-light);
+      margin: 0 0 15px;
+    }
+
+    .meeting-row {
+      display: flex;
+      gap: 13px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,.15);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .meeting-row:last-child {
+      border-bottom: 0;
+    }
+
+    .meeting-label {
+      min-width: 95px;
+      color: var(--yellow-light);
+      font-weight: 900;
+    }
+
+    /* =========================
+       MEDIA VIDEO
+    ========================= */
 
     .video-frame {
       width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #092f48;
+      aspect-ratio: 16/9;
+      background: #082f49;
+      border-radius: 13px;
       overflow: hidden;
+      margin-bottom: 17px;
     }
 
     .video-frame iframe {
       width: 100%;
       height: 100%;
       border: 0;
-      display: block;
     }
 
-    .video-info {
-      padding: 22px 25px 25px;
+    .video-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: #dceefa;
+      text-align: center;
+      padding: 20px;
+      font-size: 13px;
+      line-height: 1.7;
     }
 
-    .video-info .icon {
-      font-size: 30px;
+    .video-placeholder span {
+      font-size: 35px;
+      margin-bottom: 10px;
     }
 
-    .video-info h3 {
-      margin: 9px 0 8px;
+    /* =========================
+       MATERI DAN FLIPBOOK
+    ========================= */
+
+    .material-intro {
+      background: linear-gradient(120deg,#fff9df,#fff0a5);
+      border: 1px solid #f5e4a2;
+      border-radius: 17px;
+      padding: 20px 23px;
+      margin-bottom: 22px;
+    }
+
+    .material-intro strong {
       color: var(--navy);
     }
 
-    .video-info p {
-      margin: 0;
-      color: var(--muted);
-      line-height: 1.65;
+    .material-intro p {
+      margin: 7px 0 0;
+      color: #6f622e;
+      font-size: 13px;
+      line-height: 1.7;
     }
 
-    .video-note {
-      margin-top: 18px;
+    .book-selector {
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: 13px;
+      margin-bottom: 22px;
+    }
+
+    .book-tab {
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--navy);
+      padding: 16px 13px;
+      border-radius: 14px;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.5;
+      transition: .2s;
+    }
+
+    .book-tab span {
+      display: block;
+      color: var(--blue);
+      font-size: 10px;
+      margin-bottom: 5px;
+    }
+
+    .book-tab.active {
+      border: 2px solid var(--blue);
+      background: #eaf7fd;
+      box-shadow: 0 5px 14px rgba(23,111,168,.1);
+    }
+
+    .book-panel {
+      display: none;
+    }
+
+    .book-panel.active {
+      display: block;
+      animation: pageIn .3s ease;
+    }
+
+    .book-shell {
+      background: linear-gradient(145deg,#dcecf5,#c4dce9);
+      border-radius: 21px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .book-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .book-heading h3 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 16px;
+    }
+
+    .book-heading p {
+      margin: 5px 0 0;
+      color: #526f82;
+      font-size: 11px;
+    }
+
+    .book-stage {
+      min-height: 500px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 1500px;
+      padding: 8px;
+    }
+
+    .book-page {
+      position: relative;
+      width: min(100%,760px);
+      min-height: 450px;
+      background: white;
+      border-radius: 5px 13px 13px 5px;
+      box-shadow:
+        0 18px 40px rgba(20,55,75,.2),
+        inset 8px 0 12px rgba(0,0,0,.04);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      transform-origin: left center;
+      transition: transform .35s ease, opacity .35s ease;
+    }
+
+    .book-page.turn-next {
+      transform: rotateY(-9deg);
+      opacity: .75;
+    }
+
+    .book-page.turn-prev {
+      transform: rotateY(9deg);
+      opacity: .75;
+    }
+
+    .book-page canvas {
+      display: block;
+      max-width: 100%;
+      max-height: 76vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .book-loading {
       color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+      padding: 50px 20px;
+      line-height: 1.7;
+    }
+
+    .book-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .book-controls button {
+      border: 0;
+      border-radius: 22px;
+      padding: 11px 19px;
+      color: white;
+      background: var(--navy);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .book-controls button:disabled {
+      opacity: .4;
+      cursor: not-allowed;
+    }
+
+    .page-indicator {
+      min-width: 110px;
+      text-align: center;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 900;
+      background: white;
+      padding: 10px 15px;
+      border-radius: 20px;
+    }
+
+    .book-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    /* =========================
+       JOBSHEET
+    ========================= */
+
+    .job-intro {
+      background: linear-gradient(120deg,#fff9df,#ffefad);
+      border: 1px solid #f2e2a5;
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .job-intro h3 {
+      color: var(--navy);
+      margin: 0 0 9px;
+    }
+
+    .job-intro p {
+      color: #6c6031;
+      font-size: 13px;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .job-points {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 14px;
+    }
+
+    .job-point {
+      display: flex;
+      gap: 12px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 17px;
+    }
+
+    .job-point span {
+      color: var(--blue);
+      font-size: 20px;
+    }
+
+    .job-point strong {
+      color: var(--navy);
       font-size: 13px;
     }
 
-    @media (max-width: 900px) {
-      .nav {
-        padding: 10px 18px;
-        flex-wrap: wrap;
-        gap: 8px;
+    .job-point p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+      margin: 5px 0 0;
+    }
+
+    /* =========================
+       PENGUMPULAN
+    ========================= */
+
+    .task-card {
+      border-radius: 19px;
+      padding: 27px;
+      color: white;
+      background: linear-gradient(135deg,var(--navy),var(--blue));
+      box-shadow: var(--shadow);
+    }
+
+    .task-card h3 {
+      color: var(--yellow-light);
+      margin: 0 0 10px;
+    }
+
+    .task-card p {
+      color: #e4f4fc;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    /* =========================
+       BAHAN PENDUKUNG
+    ========================= */
+
+    .support-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      padding: 23px;
+      box-shadow: var(--shadow);
+    }
+
+    .support-card h3 {
+      color: var(--navy);
+      margin: 0 0 9px;
+      font-size: 16px;
+    }
+
+    .support-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    /* =========================
+       HASIL PRAKTIK
+    ========================= */
+
+    .result-placeholder {
+      min-height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      flex-direction: column;
+      padding: 20px;
+      border: 2px dashed #b8d5e5;
+      border-radius: 15px;
+      background: #f5fbfe;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .result-placeholder span {
+      font-size: 35px;
+      margin-bottom: 10px;
+    }
+
+    /* =========================
+       EVALUASI
+    ========================= */
+
+    .evaluation-banner {
+      background: linear-gradient(125deg,#07314d,#176fa8 70%,#55b7e8);
+      color: white;
+      border-radius: 22px;
+      padding: 35px;
+      box-shadow: var(--shadow);
+    }
+
+    .evaluation-banner h3 {
+      color: var(--yellow-light);
+      font-size: 21px;
+      margin: 0 0 12px;
+    }
+
+    .evaluation-banner p {
+      color: #e3f4fc;
+      font-size: 13px;
+      line-height: 1.8;
+      max-width: 750px;
+    }
+
+    /* =========================
+       NEXT / BACK NAVIGATION
+    ========================= */
+
+    .page-navigation {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 35px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    .page-navigation button {
+      border: 0;
+      border-radius: 25px;
+      padding: 12px 19px;
+      background: var(--navy);
+      color: white;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .page-navigation button:disabled {
+      opacity: .35;
+      cursor: not-allowed;
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    .footer {
+      margin-top: 40px;
+      padding: 22px;
+      text-align: center;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .footer strong {
+      color: var(--navy);
+    }
+
+    /* =========================
+       RESPONSIVE
+    ========================= */
+
+    .sidebar-overlay {
+      display: none;
+    }
+
+    @media(max-width:1050px) {
+      .sidebar {
+        width: 235px;
       }
 
-      .menu-toggle {
+      .main {
+        margin-left: 235px;
+      }
+
+      .content {
+        padding: 25px;
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+      }
+    }
+
+    @media(max-width:800px) {
+      .sidebar {
+        width: 270px;
+        transform: translateX(-100%);
+        transition: transform .3s ease;
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .sidebar-overlay.show {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+        background: rgba(0,0,0,.4);
+      }
+
+      .main {
+        margin-left: 0;
+      }
+
+      .mobile-menu {
         display: block;
       }
 
-      .links {
-        display: none;
-        width: 100%;
-        flex-direction: column;
-        gap: 0;
-        padding-top: 5px;
+      .topbar {
+        padding: 0 18px;
+        gap: 12px;
       }
 
-      .links.open {
-        display: flex;
+      .topbar-title {
+        margin-right: auto;
       }
 
-      .links a {
-        font-size: 13px;
-        padding: 10px 2px;
-        border-bottom: 1px solid rgba(255,255,255,.12);
+      .content {
+        padding: 20px;
       }
 
-      .grid,
-      .template-box,
-      .submit-grid,
-      .support-grid,
-      .result-grid,
-      .cards,
-      .material-grid,
-      .flow-grid,
-      .support-grid.three {
+      .grid-2,
+      .welcome-grid {
         grid-template-columns: 1fr;
       }
 
-      .hero {
-        min-height: auto;
-        padding: 60px 0 50px;
+      .flow-list {
+        grid-template-columns: 1fr;
       }
 
-      .hero-card {
-        height: auto;
-        aspect-ratio: 16 / 10;
+      .book-stage {
+        min-height: 350px;
       }
 
-      h1 {
-        font-size: clamp(32px, 8vw, 42px);
-      }
-
-      .container {
-        padding: 0 18px;
-      }
-
-      section {
-        padding: 55px 0;
-      }
-
-      .pdf-viewer {
-        height: 620px;
+      .book-page {
+        min-height: 300px;
       }
     }
 
-    @media (max-width: 560px) {
-      .logo {
-        font-size: 18px;
+    @media(max-width:560px) {
+      .content {
+        padding: 15px;
       }
 
-      .title {
-        font-size: 28px;
+      .topbar {
+        height: 60px;
       }
 
-      .cptp-tab {
-        flex: 1;
-        padding: 11px 8px;
-        font-size: 12px;
+      .topbar-tag {
+        display: none;
       }
 
-      .cptp-content {
-        padding: 20px;
-        min-height: 290px;
+      .hero {
+        padding: 30px 23px;
         border-radius: 18px;
       }
 
-      .cptp-panel h3 {
-        font-size: 21px;
+      .hero h1 {
+        font-size: 34px;
       }
 
-      .btn {
-        width: 100%;
-        text-align: center;
-        margin-right: 0;
+      .hero h2 {
+        font-size: 16px;
       }
 
-      .pdf-viewer {
-        height: 520px;
+      .page-title {
+        font-size: 26px;
       }
 
-      .pdf-actions {
+      .grid-3,
+      .book-selector,
+      .job-points {
+        grid-template-columns: 1fr;
+      }
+
+      .panel,
+      .info-card {
+        padding: 19px;
+      }
+
+      .book-shell {
+        padding: 12px;
+      }
+
+      .book-stage {
+        min-height: 280px;
+        padding: 0;
+      }
+
+      .book-page {
+        min-height: 250px;
+      }
+
+      .book-page canvas {
+        max-height: 58vh;
+      }
+
+      .book-controls {
+        gap: 7px;
+      }
+
+      .book-controls button {
+        padding: 10px 13px;
+      }
+
+      .page-navigation button {
+        padding: 11px 13px;
+      }
+
+      .meeting-row {
         flex-direction: column;
-        align-items: stretch;
+        gap: 4px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+      <div class="brand-name">DIGITAL <span>KJJ</span></div>
+      <div class="brand-caption">
+        MEDIA PEMBELAJARAN DIGITAL<br>
+        KONSTRUKSI JALAN DAN JEMBATAN
+      </div>
+    </div>
+
+    <div class="nav-label">Menu Pembelajaran</div>
+
+    <nav class="nav-menu" id="navMenu">
+      <button class="nav-item active" data-page="beranda">
+        <span class="nav-icon">⌂</span> Beranda
+      </button>
+
+      <button class="nav-item" data-page="cptp">
+        <span class="nav-icon">🎯</span> CP dan TP
+      </button>
+
+      <button class="nav-item" data-page="alur">
+        <span class="nav-icon">🔄</span> Alur Pembelajaran
+      </button>
+
+      <button class="nav-item" data-page="media">
+        <span class="nav-icon">▶</span> Media Belajar
+      </button>
+
+      <button class="nav-item" data-page="materi">
+        <span class="nav-icon">📚</span> Materi Pembelajaran
+      </button>
+
+      <button class="nav-item" data-page="jobsheet">
+        <span class="nav-icon">📋</span> Jobsheet Praktik
+      </button>
+
+      <div class="nav-label">Aktivitas Proyek</div>
+
+      <button class="nav-item" data-page="pengumpulan">
+        <span class="nav-icon">📤</span> Pengumpulan Tugas
+      </button>
+
+      <button class="nav-item" data-page="pendukung">
+        <span class="nav-icon">🧰</span> Bahan Pendukung
+      </button>
+
+      <button class="nav-item" data-page="hasil">
+        <span class="nav-icon">🗺️</span> Hasil Praktik
+      </button>
+
+      <button class="nav-item" data-page="evaluasi">
+        <span class="nav-icon">✍️</span> Evaluasi
+      </button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <strong>Digital KJJ</strong><br>
+      Kelas XI · Fase F<br>
+      Konstruksi Gedung dan Sanitasi
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <header class="topbar">
+      <button class="mobile-menu" id="mobileMenu" aria-label="Buka menu">☰</button>
+      <div class="topbar-title" id="topbarTitle">Beranda Pembelajaran</div>
+      <div class="topbar-tag">KELAS XI · FASE F</div>
+    </header>
+
+    <div class="content">
+
+      <!-- =========================
+           HALAMAN 1: BERANDA
+      ========================== -->
+      <section class="page active" id="page-beranda">
+
+        <div class="hero">
+          <div class="hero-content">
+            <div class="hero-kicker">
+              KONSTRUKSI JALAN DAN JEMBATAN · KELAS XI · FASE F
+            </div>
+
+            <h1>
+              MEDIA PEMBELAJARAN<br>
+              <span>DIGITAL KJJ</span>
+            </h1>
+
+            <h2>
+              Pengukuran Poligon Tertutup Menggunakan Total Station
+              hingga Pembuatan Peta Topografi Digital
+            </h2>
+
+            <p>
+              Selamat datang di media pembelajaran Digital KJJ.
+              Pelajari materi, ikuti tahapan proyek, lakukan praktik
+              pengukuran menggunakan Total Station, dan olah data
+              hasil pengukuran untuk menghasilkan peta topografi digital.
+            </p>
+
+            <div class="hero-actions">
+              <button class="btn" onclick="showPage('cptp')">
+                MULAI PEMBELAJARAN →
+              </button>
+
+              <button class="btn btn-white" onclick="showPage('materi')">
+                BUKA MATERI
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="welcome-grid">
+
+          <div class="welcome-highlight">
+            <h3>Selamat Belajar!</h3>
+            <p>
+              Website ini digunakan sebagai sumber belajar dan panduan
+              selama pelaksanaan proyek pengukuran poligon tertutup.
+              Gunakan menu di sebelah kiri untuk mengakses setiap bagian
+              pembelajaran secara berurutan.
+            </p>
+          </div>
+
+          <div class="welcome-stat">
+            <div class="stat-box">
+              <div class="stat-number">04</div>
+              <div class="stat-label">Pertemuan pembelajaran</div>
+            </div>
+
+            <div class="stat-box">
+              <div class="stat-number">05</div>
+              <div class="stat-label">Titik pengukuran poligon</div>
+            </div>
+          </div>
+
+        </div>
+
+        <div style="margin-top:25px">
+          <div class="page-heading">
+            <div class="eyebrow">Pengenalan Pembelajaran</div>
+            <h2 class="page-title">Apa yang Akan Dipelajari?</h2>
+          </div>
+
+          <div class="grid-3">
+
+            <div class="info-card">
+              <div class="info-icon">📐</div>
+              <h3>Pengukuran Lapangan</h3>
+              <p>
+                Mempelajari dan melaksanakan pengukuran poligon tertutup
+                menggunakan alat Total Station.
+              </p>
+            </div>
+
+            <div class="info-card">
+              <div class="info-icon">💻</div>
+              <h3>Pengolahan Data</h3>
+              <p>
+                Memeriksa dan mengolah data koordinat hasil pengukuran
+                menggunakan perangkat lunak ArcGIS.
+              </p>
+            </div>
+
+            <div class="info-card">
+              <div class="info-icon">🗺️</div>
+              <h3>Peta Topografi Digital</h3>
+              <p>
+                Menyajikan hasil pengolahan data dalam bentuk peta
+                elevasi berwarna dan peta kontur.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+      </section>
+
+
+      <!-- =========================
+           HALAMAN 2: CP DAN TP
+      ========================== -->
+      <section class="page" id="page-cptp">
+
+        <div class="page-heading">
+          <div class="eyebrow">Dasar Pembelajaran</div>
+          <h2 class="page-title">Capaian dan Tujuan Pembelajaran</h2>
+          <div class="section-line"></div>
+          <p class="page-description">
+            Bagian ini memuat capaian pembelajaran dan tujuan yang
+            diharapkan dapat dicapai setelah mengikuti kegiatan proyek.
+          </p>
+        </div>
+
+        <div class="learning-outcome">
+          <h3>Capaian Pembelajaran</h3>
+          <p>
+            Pada akhir fase F, peserta didik mampu memantapkan passion
+            dan vision untuk merencanakan dan melaksanakan pengukuran
+            dan survei topografi jalan dan jembatan, menggambar konstruksi
+            jalan dan jembatan, menghitung biaya pekerjaan, merencanakan
+            dan melaksanakan pekerjaan konstruksi jalan dan jembatan,
+            serta membuat presentasi desain konstruksi jalan dan
+            jembatan sederhana.
+          </p>
+        </div>
+
+        <div class="learning-outcome">
+          <h3>Tujuan Pembelajaran</h3>
+          <p>Setelah mengikuti pembelajaran, peserta didik diharapkan mampu:</p>
+          <ol>
+            <li>Menjelaskan konsep dasar pengukuran dan survei topografi.</li>
+            <li>Melaksanakan pengukuran poligon tertutup menggunakan Total Station.</li>
+            <li>Mengolah dan menganalisis data hasil pengukuran melalui ArcGIS.</li>
+            <li>Memeriksa dan mengevaluasi kesesuaian data hasil pengukuran.</li>
+            <li>Menghasilkan peta topografi digital dari hasil pengukuran.</li>
+            <li>Menyusun laporan hasil proyek pengukuran poligon tertutup.</li>
+          </ol>
+        </div>
+
+      </section>
+
+
+      <!-- =========================
+           HALAMAN 3: ALUR
+      ========================== -->
+      <section class="page" id="page-alur">
+
+        <div class="page-heading">
+          <div class="eyebrow">Petunjuk Kegiatan</div>
+          <h2 class="page-title">Alur Pembelajaran</h2>
+          <div class="section-line"></div>
+          <p class="page-description">
+            Ikuti tahapan pembelajaran secara berurutan, mulai dari
+            pengenalan masalah, perencanaan proyek, praktik pengukuran,
+            pemeriksaan data, hingga pembuatan peta topografi digital.
+          </p>
+        </div>
+
+        <div class="flow-list">
+
+          <div class="flow-item">
+            <div class="flow-item-top">
+              <div class="flow-number">01</div>
+              <div>
+                <h3>Pengenalan dan Demonstrasi</h3>
+                <p>
+                  Memahami konsep dasar survei topografi dan mengamati
+                  video tutorial pengukuran poligon tertutup menggunakan
+                  Total Station.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flow-item">
+            <div class="flow-item-top">
+              <div class="flow-number">02</div>
+              <div>
+                <h3>Perencanaan Proyek</h3>
+                <p>
+                  Membentuk kelompok, menentukan area dan lima titik
+                  pengukuran, membuat sketsa poligon, serta membagi
+                  peran dan tanggung jawab anggota.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flow-item">
+            <div class="flow-item-top">
+              <div class="flow-number">03</div>
+              <div>
+                <h3>Praktik dan Observasi</h3>
+                <p>
+                  Melaksanakan pengukuran secara bergiliran menggunakan
+                  Total Station, sedangkan kelompok lain melakukan
+                  observasi dengan lembar observasi.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flow-item">
+            <div class="flow-item-top">
+              <div class="flow-number">04</div>
+              <div>
+                <h3>Persiapan ArcGIS</h3>
+                <p>
+                  Memasang dan menyiapkan aplikasi ArcGIS pada perangkat
+                  masing-masing sebelum pertemuan pengolahan data.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flow-item">
+            <div class="flow-item-top">
+              <div class="flow-number">05</div>
+              <div>
+                <h3>Pemeriksaan Data</h3>
+                <p>
+                  Memasukkan data hasil pengukuran ke ArcGIS dan
+                  memeriksa kelengkapan serta kesesuaian data sebelum
+                  dilakukan pengolahan lebih lanjut.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flow-item">
+            <div class="flow-item-top">
+              <div class="flow-number">06</div>
+              <div>
+                <h3>Perbaikan Data</h3>
+                <p>
+                  Mengidentifikasi penyebab ketidaksesuaian data dan
+                  melakukan pengukuran ulang apabila diperlukan.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flow-item">
+            <div class="flow-item-top">
+              <div class="flow-number">07</div>
+              <div>
+                <h3>Pengolahan Data dan Pembuatan Peta</h3>
+                <p>
+                  Mengolah data koordinat dan elevasi menggunakan
+                  ArcGIS untuk menghasilkan peta elevasi berwarna
+                  serta peta kontur.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flow-item">
+            <div class="flow-item-top">
+              <div class="flow-number">08</div>
+              <div>
+                <h3>Penyajian Produk Akhir</h3>
+                <p>
+                  Menyusun peta topografi digital, melengkapi laporan
+                  proyek, memeriksa hasil, dan mempresentasikan produk.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="flow-meetings">
+          <h3>Pembagian Kegiatan Empat Pertemuan</h3>
+
+          <div class="meeting-row">
+            <div class="meeting-label">Pertemuan 1</div>
+            <div>
+              Pengenalan masalah, pemahaman materi dasar, video tutorial,
+              pembentukan kelompok, dan perencanaan proyek.
+            </div>
+          </div>
+
+          <div class="meeting-row">
+            <div class="meeting-label">Pertemuan 2</div>
+            <div>
+              Kelompok 1 dan 2 melaksanakan praktik pengukuran.
+              Kelompok 3 dan 4 melakukan observasi.
+            </div>
+          </div>
+
+          <div class="meeting-row">
+            <div class="meeting-label">Pertemuan 3</div>
+            <div>
+              Kelompok 3 dan 4 melaksanakan praktik pengukuran.
+              Kelompok 1 dan 2 melakukan observasi.
+            </div>
+          </div>
+
+          <div class="meeting-row">
+            <div class="meeting-label">Pertemuan 4</div>
+            <div>
+              Pemeriksaan data, pembelajaran pengolahan data ArcGIS,
+              pembuatan peta, dan penyajian hasil proyek.
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+
+      <!-- =========================
+           HALAMAN 4: MEDIA
+      ========================== -->
+      <section class="page" id="page-media">
+
+        <div class="page-heading">
+          <div class="eyebrow">Media Pembelajaran</div>
+          <h2 class="page-title">Video Pembelajaran</h2>
+          <div class="section-line"></div>
+          <p class="page-description">
+            Gunakan video berikut sebagai media pendukung untuk memahami
+            tahapan pengukuran Total Station, persiapan ArcGIS, dan
+            pembuatan peta topografi digital.
+          </p>
+        </div>
+
+        <div class="grid-2">
+
+          <div class="info-card">
+            <div class="video-frame">
+              <div class="video-placeholder">
+                <span>🎯</span>
+                Video Pengukuran Total Station<br>
+                <small>Masukkan tautan video YouTube pada kode.</small>
+              </div>
+            </div>
+            <h3>Pengukuran Poligon Tertutup</h3>
+            <p>
+              Video panduan tahapan pengukuran menggunakan Total Station,
+              termasuk pengaturan station, backsight, foresight,
+              dan perpindahan alat.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <div class="video-frame">
+              <div class="video-placeholder">
+                <span>💻</span>
+                Video Instalasi ArcGIS<br>
+                <small>Masukkan tautan video YouTube pada kode.</small>
+              </div>
+            </div>
+            <h3>Instalasi Aplikasi ArcGIS</h3>
+            <p>
+              Video panduan persiapan dan instalasi ArcGIS sebelum
+              aplikasi digunakan untuk mengolah data hasil pengukuran.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <div class="video-frame">
+              <div class="video-placeholder">
+                <span>🗺️</span>
+                Video Pembuatan Peta Topografi<br>
+                <small>Masukkan tautan video YouTube pada kode.</small>
+              </div>
+            </div>
+            <h3>Pengolahan dan Pembuatan Peta</h3>
+            <p>
+              Video pendukung untuk memahami proses pengolahan data
+              dan penyusunan peta topografi digital menggunakan ArcGIS.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="note">
+          <strong>Catatan:</strong> Bagian video masih berupa tempat
+          penempatan video. Ganti bagian video-placeholder dengan kode
+          iframe YouTube setelah tautan video yang digunakan tersedia.
+        </div>
+
+      </section>
+
+
+      <!-- =========================
+           HALAMAN 5: MATERI FLIPBOOK
+      ========================== -->
+      <section class="page" id="page-materi">
+
+        <div class="page-heading">
+          <div class="eyebrow">Sumber Belajar Digital</div>
+          <h2 class="page-title">Materi Pembelajaran</h2>
+          <div class="section-line"></div>
+          <p class="page-description">
+            Pelajari materi secara berurutan melalui buku digital
+            berikut. Gunakan tombol navigasi untuk membalik halaman
+            seperti membaca buku.
+          </p>
+        </div>
+
+        <div class="material-intro">
+          <strong>Petunjuk penggunaan flipbook</strong>
+          <p>
+            Pilih salah satu materi, kemudian gunakan tombol
+            Sebelumnya dan Selanjutnya untuk membalik halaman.
+            Kamu juga dapat membuka dokumen PDF secara penuh
+            apabila ingin membaca atau mengunduhnya.
+          </p>
+        </div>
+
+        <div class="book-selector">
+
+          <button class="book-tab active" data-book="dasar">
+            <span>MATERI 01</span>
+            Materi Dasar Pengukuran dan Survei
+          </button>
+
+          <button class="book-tab" data-book="jobsheet">
+            <span>MATERI 02</span>
+            Jobsheet Praktik
+          </button>
+
+          <button class="book-tab" data-book="topografi">
+            <span>MATERI 03</span>
+            Materi Peta Topografi
+          </button>
+
+        </div>
+
+        <!-- FLIPBOOK 1 -->
+        <div class="book-panel active" id="book-dasar">
+          <div class="book-shell">
+            <div class="book-heading">
+              <div>
+                <h3>Materi Dasar Pengukuran dan Survei</h3>
+                <p>Materi pertama · Konsep dasar sebelum praktik</p>
+              </div>
+            </div>
+
+            <div class="book-stage">
+              <div class="book-page" id="page-dasar">
+                <div class="book-loading" id="loading-dasar">
+                  Memuat materi dasar...
+                </div>
+                <canvas id="canvas-dasar" hidden></canvas>
+              </div>
+            </div>
+
+            <div class="book-controls">
+              <button onclick="changePage('dasar',-1)" id="prev-dasar">
+                ← Sebelumnya
+              </button>
+              <div class="page-indicator" id="indicator-dasar">
+                Halaman 0 / 0
+              </div>
+              <button onclick="changePage('dasar',1)" id="next-dasar">
+                Selanjutnya →
+              </button>
+            </div>
+
+            <div class="book-actions">
+              <a class="btn btn-blue" href="materi_dasar.pdf" target="_blank" rel="noopener">
+                BUKA PDF PENUH ↗
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- FLIPBOOK 2 -->
+        <div class="book-panel" id="book-jobsheet">
+          <div class="book-shell">
+            <div class="book-heading">
+              <div>
+                <h3>Jobsheet Praktik Pengukuran Poligon Tertutup</h3>
+                <p>Materi kedua · Panduan pelaksanaan praktik</p>
+              </div>
+            </div>
+
+            <div class="book-stage">
+              <div class="book-page" id="page-jobsheet">
+                <div class="book-loading" id="loading-jobsheet">
+                  Memuat jobsheet praktik...
+                </div>
+                <canvas id="canvas-jobsheet" hidden></canvas>
+              </div>
+            </div>
+
+            <div class="book-controls">
+              <button onclick="changePage('jobsheet',-1)" id="prev-jobsheet">
+                ← Sebelumnya
+              </button>
+              <div class="page-indicator" id="indicator-jobsheet">
+                Halaman 0 / 0
+              </div>
+              <button onclick="changePage('jobsheet',1)" id="next-jobsheet">
+                Selanjutnya →
+              </button>
+            </div>
+
+            <div class="book-actions">
+              <a class="btn btn-blue" href="template_jobsheet.pdf" target="_blank" rel="noopener">
+                BUKA PDF PENUH ↗
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- FLIPBOOK 3 -->
+        <div class="book-panel" id="book-topografi">
+          <div class="book-shell">
+            <div class="book-heading">
+              <div>
+                <h3>Materi Peta Topografi</h3>
+                <p>Materi ketiga · Memahami produk akhir proyek</p>
+              </div>
+            </div>
+
+            <div class="book-stage">
+              <div class="book-page" id="page-topografi">
+                <div class="book-loading" id="loading-topografi">
+                  Memuat materi peta topografi...
+                </div>
+                <canvas id="canvas-topografi" hidden></canvas>
+              </div>
+            </div>
+
+            <div class="book-controls">
+              <button onclick="changePage('topografi',-1)" id="prev-topografi">
+                ← Sebelumnya
+              </button>
+              <div class="page-indicator" id="indicator-topografi">
+                Halaman 0 / 0
+              </div>
+              <button onclick="changePage('topografi',1)" id="next-topografi">
+                Selanjutnya →
+              </button>
+            </div>
+
+            <div class="book-actions">
+              <a class="btn btn-blue" href="materi_peta_topografi.pdf" target="_blank" rel="noopener">
+                BUKA PDF PENUH ↗
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="note">
+          <strong>Urutan belajar:</strong> Pelajari Materi Dasar terlebih
+          dahulu, lanjutkan dengan Jobsheet Praktik sebagai panduan
+          pelaksanaan pengukuran, kemudian pelajari Materi Peta Topografi
+          untuk memahami hasil pengolahan data.
+        </div>
+
+      </section>
+
+
+      <!-- =========================
+           HALAMAN 6: JOBSHEET
+      ========================== -->
+      <section class="page" id="page-jobsheet">
+
+        <div class="page-heading">
+          <div class="eyebrow">Panduan Praktik</div>
+          <h2 class="page-title">Jobsheet Praktik</h2>
+          <div class="section-line"></div>
+          <p class="page-description">
+            Jobsheet praktik digunakan sebagai panduan peserta didik
+            selama melaksanakan proyek pengukuran poligon tertutup
+            menggunakan Total Station.
+          </p>
+        </div>
+
+        <div class="job-intro">
+          <h3>Jobsheet Pengukuran Poligon Tertutup</h3>
+          <p>
+            Bacalah jobsheet sebelum melaksanakan praktik. Ikuti
+            petunjuk kerja, pahami pembagian tugas kelompok, catat
+            hasil pengukuran, dan lengkapi bagian laporan sesuai
+            kegiatan yang benar-benar dilakukan.
+          </p>
+          <div style="margin-top:17px">
+            <button class="btn" onclick="showPage('materi'); selectBook('jobsheet')">
+              BACA JOBSHEET DIGITAL →
+            </button>
+            <a class="btn btn-blue" href="template_jobsheet.pdf" target="_blank" rel="noopener">
+              BUKA PDF JOBSHEET ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="page-heading">
+          <h2 class="page-title" style="font-size:22px">Bagian Kegiatan Praktik</h2>
+        </div>
+
+        <div class="job-points">
+
+          <div class="job-point">
+            <span>👥</span>
+            <div>
+              <strong>Identitas dan Pembagian Kelompok</strong>
+              <p>
+                Mengisi identitas kelompok dan pembagian tugas
+                setiap anggota selama kegiatan praktik.
+              </p>
+            </div>
+          </div>
+
+          <div class="job-point">
+            <span>📍</span>
+            <div>
+              <strong>Area dan Titik Pengukuran</strong>
+              <p>
+                Menentukan area pengukuran dan lima titik yang
+                membentuk lintasan poligon tertutup.
+              </p>
+            </div>
+          </div>
+
+          <div class="job-point">
+            <span>🧰</span>
+            <div>
+              <strong>Alat dan Bahan</strong>
+              <p>
+                Mengidentifikasi alat dan bahan yang diperlukan
+                untuk melaksanakan pengukuran.
+              </p>
+            </div>
+          </div>
+
+          <div class="job-point">
+            <span>📐</span>
+            <div>
+              <strong>Langkah Kerja</strong>
+              <p>
+                Melaksanakan prosedur pengukuran sesuai
+                petunjuk dan urutan kerja pada jobsheet.
+              </p>
+            </div>
+          </div>
+
+          <div class="job-point">
+            <span>📝</span>
+            <div>
+              <strong>Pencatatan Data</strong>
+              <p>
+                Mencatat hasil pengukuran dan menyimpan data
+                hasil ekspor dari Total Station.
+              </p>
+            </div>
+          </div>
+
+          <div class="job-point">
+            <span>🔎</span>
+            <div>
+              <strong>Pemeriksaan Hasil</strong>
+              <p>
+                Memeriksa kesesuaian data dan mengidentifikasi
+                kendala atau kesalahan selama praktik.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="note">
+          Jobsheet yang digunakan merupakan panduan praktik yang
+          disediakan oleh guru. Peserta didik mengisi dan melengkapi
+          jobsheet berdasarkan proses serta hasil kegiatan kelompok.
+        </div>
+
+      </section>
+
+
+      <!-- =========================
+           HALAMAN 7: PENGUMPULAN
+      ========================== -->
+      <section class="page" id="page-pengumpulan">
+
+        <div class="page-heading">
+          <div class="eyebrow">Pengumpulan Proyek</div>
+          <h2 class="page-title">Pengumpulan Tugas</h2>
+          <div class="section-line"></div>
+          <p class="page-description">
+            Gunakan bagian ini untuk mengumpulkan dokumen hasil
+            praktik dan produk peta topografi digital sesuai
+            arahan guru.
+          </p>
+        </div>
+
+        <div class="grid-2">
+
+          <div class="task-card">
+            <h3>📋 Pengumpulan Jobsheet dan Laporan</h3>
+            <p>
+              Kumpulkan jobsheet yang telah dilengkapi berdasarkan
+              proses pengukuran, hasil pencatatan data, dokumentasi,
+              dan pembahasan kegiatan kelompok.
+            </p>
+            <a class="btn" href="#" target="_blank" rel="noopener">
+              KUMPULKAN JOBSHEET →
+            </a>
+          </div>
+
+          <div class="task-card">
+            <h3>🗺️ Pengumpulan Peta Topografi</h3>
+            <p>
+              Kumpulkan hasil peta elevasi berwarna dan peta kontur
+              yang telah diolah menggunakan ArcGIS berdasarkan
+              data pengukuran yang telah diperiksa.
+            </p>
+            <a class="btn" href="#" target="_blank" rel="noopener">
+              KUMPULKAN PETA →
+            </a>
+          </div>
+
+        </div>
+
+        <div class="note">
+          Tautan pengumpulan tugas masih perlu diisi menggunakan
+          tautan Google Form, Google Drive, atau platform pengumpulan
+          yang ditentukan oleh guru.
+        </div>
+
+      </section>
+
+
+      <!-- =========================
+           HALAMAN 8: PENDUKUNG
+      ========================== -->
+      <section class="page" id="page-pendukung">
+
+        <div class="page-heading">
+          <div class="eyebrow">Sumber Tambahan</div>
+          <h2 class="page-title">Bahan Pendukung</h2>
+          <div class="section-line"></div>
+          <p class="page-description">
+            Gunakan bahan pendukung berikut untuk membantu kegiatan
+            pengamatan, persiapan perangkat lunak, dan pelaksanaan
+            proyek.
+          </p>
+        </div>
+
+        <div class="grid-3">
+
+          <div class="support-card">
+            <div class="info-icon">👀</div>
+            <h3>Lembar Observasi</h3>
+            <p>
+              Digunakan oleh kelompok yang bertugas mengamati
+              pelaksanaan pengukuran kelompok lain.
+            </p>
+            <a class="btn btn-blue"
+               href="Lembar%20Observasi%20Siswa.pdf"
+               target="_blank" rel="noopener">
+              BUKA LEMBAR OBSERVASI ↗
+            </a>
+          </div>
+
+          <div class="support-card">
+            <div class="info-icon">💻</div>
+            <h3>Akses ArcGIS</h3>
+            <p>
+              Gunakan sumber resmi ArcGIS untuk mempersiapkan
+              perangkat lunak sebelum pertemuan pengolahan data.
+            </p>
+            <a class="btn btn-blue"
+               href="https://www.esri.com/en-us/arcgis/products/arcgis-pro/overview"
+               target="_blank" rel="noopener">
+              AKSES ARCGIS ↗
+            </a>
+          </div>
+
+          <div class="support-card">
+            <div class="info-icon">📚</div>
+            <h3>Materi Pendukung</h3>
+            <p>
+              Akses kembali materi dasar, jobsheet praktik,
+              dan materi peta topografi untuk memperkuat
+              pemahaman selama proyek.
+            </p>
+            <button class="btn btn-blue" onclick="showPage('materi')">
+              BUKA MATERI →
+            </button>
+          </div>
+
+        </div>
+
+        <div class="note">
+          Instalasi ArcGIS dilakukan sebelum pertemuan keempat.
+          Pastikan aplikasi telah tersedia pada perangkat yang
+          akan digunakan untuk pengolahan data.
+        </div>
+
+      </section>
+
+
+      <!-- =========================
+           HALAMAN 9: HASIL
+      ========================== -->
+      <section class="page" id="page-hasil">
+
+        <div class="page-heading">
+          <div class="eyebrow">Produk Proyek</div>
+          <h2 class="page-title">Hasil Praktik</h2>
+          <div class="section-line"></div>
+          <p class="page-description">
+            Bagian ini digunakan untuk menampilkan dokumentasi
+            hasil praktik dan produk peta topografi digital
+            yang telah diperiksa dan dipilih untuk dipublikasikan.
+          </p>
+        </div>
+
+        <div class="grid-2">
+
+          <div class="info-card">
+            <div class="info-icon">📋</div>
+            <h3>Hasil Jobsheet Praktik</h3>
+            <p>
+              Dokumentasi jobsheet dan laporan kelompok yang
+              telah diselesaikan selama kegiatan proyek.
+            </p>
+            <div class="result-placeholder">
+              <span>📄</span>
+              Hasil jobsheet akan ditampilkan di sini.
+            </div>
+            <div style="margin-top:15px">
+              <a class="btn btn-blue" href="#" target="_blank" rel="noopener">
+                LIHAT HASIL JOBSHEET ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon">🗺️</div>
+            <h3>Hasil Peta Topografi Digital</h3>
+            <p>
+              Dokumentasi peta elevasi berwarna dan peta kontur
+              hasil pengolahan data menggunakan ArcGIS.
+            </p>
+            <div class="result-placeholder">
+              <span>🌐</span>
+              Hasil peta topografi akan ditampilkan di sini.
+            </div>
+            <div style="margin-top:15px">
+              <a class="btn btn-blue" href="#" target="_blank" rel="noopener">
+                LIHAT HASIL PETA ↗
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="note">
+          Hasil yang ditampilkan pada halaman ini merupakan hasil
+          yang telah diperiksa dan dipilih untuk dipublikasikan.
+          Pengumpulan tugas tetap dilakukan melalui menu
+          Pengumpulan Tugas.
+        </div>
+
+      </section>
+
+
+      <!-- =========================
+           HALAMAN 10: EVALUASI
+      ========================== -->
+      <section class="page" id="page-evaluasi">
+
+        <div class="page-heading">
+          <div class="eyebrow">Penilaian dan Refleksi</div>
+          <h2 class="page-title">Evaluasi Pembelajaran</h2>
+          <div class="section-line"></div>
+          <p class="page-description">
+            Gunakan bagian evaluasi untuk mengukur pemahaman
+            dan merefleksikan pengalaman selama pelaksanaan proyek.
+          </p>
+        </div>
+
+        <div class="evaluation-banner">
+          <h3>📝 Evaluasi Pemahaman</h3>
+          <p>
+            Kerjakan evaluasi untuk mengukur pemahaman mengenai
+            konsep survei topografi, pengukuran poligon tertutup,
+            penggunaan Total Station, pengolahan data ArcGIS,
+            serta peta topografi digital.
+          </p>
+          <a class="btn" href="#" target="_blank" rel="noopener">
+            MULAI KUIS →
+          </a>
+        </div>
+
+        <div class="panel" style="margin-top:20px">
+          <h3>Refleksi Pembelajaran</h3>
+          <p>
+            Setelah menyelesaikan proyek, lakukan refleksi secara
+            individu melalui formulir yang disediakan. Refleksi
+            mencakup pengetahuan dan keterampilan yang diperoleh,
+            pengalaman praktik, kendala, serta hal yang perlu
+            ditingkatkan pada kegiatan berikutnya.
+          </p>
+          <a class="btn btn-blue" href="#" target="_blank" rel="noopener">
+            ISI FORMULIR REFLEKSI →
+          </a>
+        </div>
+
+      </section>
+
+
+      <!-- NAVIGASI HALAMAN -->
+      <div class="page-navigation">
+        <button id="previousPage" type="button" onclick="navigatePage(-1)">
+          ← Sebelumnya
+        </button>
+
+        <button id="nextPage" type="button" onclick="navigatePage(1)">
+          Selanjutnya →
+        </button>
+      </div>
+
+      <footer class="footer">
+        Konstruksi Jalan dan Jembatan · Kelas XI · Fase F<br>
+        <strong>Digital KJJ</strong><br>
+        Karya: Apra Hazima Sunjaya
+      </footer>
+
+    </div>
+  </main>
+
+
+  <!-- =========================
+       JAVASCRIPT
+  ========================== -->
+  <script>
+    /* =================================
+       NAVIGASI HALAMAN WEBSITE
+    ================================= */
+
+    const pageOrder = [
+      "beranda",
+      "cptp",
+      "alur",
+      "media",
+      "materi",
+      "jobsheet",
+      "pengumpulan",
+      "pendukung",
+      "hasil",
+      "evaluasi"
+    ];
+
+    const pageTitles = {
+      beranda: "Beranda Pembelajaran",
+      cptp: "Capaian dan Tujuan Pembelajaran",
+      alur: "Alur Pembelajaran",
+      media: "Media Pembelajaran",
+      materi: "Materi Pembelajaran",
+      jobsheet: "Jobsheet Praktik",
+      pengumpulan: "Pengumpulan Tugas",
+      pendukung: "Bahan Pendukung",
+      hasil: "Hasil Praktik",
+      evaluasi: "Evaluasi Pembelajaran"
+    };
+
+    let currentPage = "beranda";
+
+    function showPage(pageId) {
+      const target = document.getElementById("page-" + pageId);
+
+      if (!target) return;
+
+      document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+      });
+
+      target.classList.add("active");
+
+      document.querySelectorAll(".nav-item").forEach(item => {
+        item.classList.toggle(
+          "active",
+          item.dataset.page === pageId
+        );
+      });
+
+      currentPage = pageId;
+
+      document.getElementById("topbarTitle").textContent =
+        pageTitles[pageId] || "Digital KJJ";
+
+      updatePageNavigation();
+
+      closeMobileMenu();
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    }
+
+    function navigatePage(direction) {
+      const currentIndex = pageOrder.indexOf(currentPage);
+      const nextIndex = currentIndex + direction;
+
+      if (nextIndex < 0 || nextIndex >= pageOrder.length) return;
+
+      showPage(pageOrder[nextIndex]);
+    }
+
+    function updatePageNavigation() {
+      const index = pageOrder.indexOf(currentPage);
+
+      document.getElementById("previousPage").disabled = index === 0;
+      document.getElementById("nextPage").disabled =
+        index === pageOrder.length - 1;
+    }
+
+    document.querySelectorAll(".nav-item").forEach(item => {
+      item.addEventListener("click", () => {
+        showPage(item.dataset.page);
+      });
+    });
+
+    /* =================================
+       SIDEBAR MOBILE
+    ================================= */
+
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("sidebarOverlay");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    mobileMenu.addEventListener("click", () => {
+      sidebar.classList.toggle("open");
+      overlay.classList.toggle("show");
+    });
+
+    function closeMobileMenu() {
+      sidebar.classList.remove("open");
+      overlay.classList.remove("show");
+    }
+
+    overlay.addEventListener("click", closeMobileMenu);
+
+    /* =================================
+       PEMILIHAN FLIPBOOK
+    ================================= */
+
+    function selectBook(bookId) {
+      document.querySelectorAll(".book-tab").forEach(tab => {
+        tab.classList.toggle(
+          "active",
+          tab.dataset.book === bookId
+        );
+      });
+
+      document.querySelectorAll(".book-panel").forEach(panel => {
+        panel.classList.toggle(
+          "active",
+          panel.id === "book-" + bookId
+        );
+      });
+
+      loadBook(bookId);
+    }
+
+    document.querySelectorAll(".book-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        selectBook(tab.dataset.book);
+      });
+    });
+
+    /* =================================
+       PDF.JS FLIPBOOK
+    ================================= */
+
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+
+    const books = {
+      dasar: {
+        url: "materi_dasar.pdf",
+        pdf: null,
+        page: 1,
+        total: 0,
+        loading: false,
+        loaded: false
+      },
+
+      jobsheet: {
+        url: "template_jobsheet.pdf",
+        pdf: null,
+        page: 1,
+        total: 0,
+        loading: false,
+        loaded: false
+      },
+
+      topografi: {
+        url: "materi_peta_topografi.pdf",
+        pdf: null,
+        page: 1,
+        total: 0,
+        loading: false,
+        loaded: false
+      }
+    };
+
+    function updateBookControls(bookId) {
+      const book = books[bookId];
+
+      document.getElementById("indicator-" + bookId).textContent =
+        "Halaman " + (book.total ? book.page : 0) +
+        " / " + book.total;
+
+      document.getElementById("prev-" + bookId).disabled =
+        !book.loaded || book.page <= 1;
+
+      document.getElementById("next-" + bookId).disabled =
+        !book.loaded || book.page >= book.total;
+    }
+
+    async function loadBook(bookId) {
+      const book = books[bookId];
+
+      if (book.loaded || book.loading) return;
+
+      if (!window.pdfjsLib) {
+        showBookError(
+          bookId,
+          "Pustaka PDF belum berhasil dimuat. Periksa koneksi internet kemudian muat ulang halaman."
+        );
+        return;
+      }
+
+      book.loading = true;
+
+      const loadingElement =
+        document.getElementById("loading-" + bookId);
+
+      loadingElement.textContent = "Sedang memuat dokumen PDF...";
+
+      try {
+        const loadingTask = pdfjsLib.getDocument({
+          url: book.url
+        });
+
+        book.pdf = await loadingTask.promise;
+        book.total = book.pdf.numPages;
+        book.page = 1;
+        book.loaded = true;
+        book.loading = false;
+
+        await renderBookPage(bookId);
+
+      } catch (error) {
+        console.error("Gagal memuat PDF:", bookId, error);
+
+        book.loading = false;
+
+        showBookError(
+          bookId,
+          "Dokumen belum dapat dimuat. Pastikan nama file PDF benar dan file berada dalam folder yang sama dengan index.html."
+        );
       }
     }
 
-  </style>
- </head>
- <body>
-  <nav class="nav">
-   <div class="nav-left">
-    <button class="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" onclick="toggleMenu()">☰</button>
-    <div class="logo">
-     DIGITAL <span>KJJ</span>
-    </div>
-   </div>
-   <div class="links" id="mainLinks">
-    <a href="#beranda">
-     Beranda
-    </a>
-    <a href="#media">
-     Media Belajar
-    </a>
-    <a href="#alur">
-     Alur
-    </a>
-    <a href="#materi">
-     Materi Pembelajaran
-    </a>
-    <a href="#template">
-     Tamplate Jobsheet
-    </a>
-    <a href="#pengumpulan">
-     Tugas
-    </a>
-    <a href="#pendukung">
-     Bahan Pendukung
-    </a>
-    <a href="#hasil">
-     Hasil
-    </a>
-    <a href="#evaluasi">
-     Evaluasi
-    </a>
-   </div>
-  </nav>
-  <header class="hero" id="beranda">
-   <div class="container grid">
-    <div>
-     <div class="kicker">
-      KONSTRUKSI JALAN DAN JEMBATAN &middot; KELAS XI &middot; KGS &middot; FASE F
-     </div>
-     <br>
-     <h1>
-      MEDIA PEMBELAJARAN
-      <span>
-       DIGITAL KJJ
-      </span>
-     </h1>
-     <br>
-     <h2>
-      Pengukuran Poligon Tertutup Menggunakan Total Station hingga Pembuatan Peta Topografi
-     </h2>
-     <p>
-      Website pembelajaran digital yang mengintegrasikan media pembelajaran, materi, template jobsheet, pengumpulan tugas, bahan pendukung, hasil praktik, dan evaluasi dalam satu alur belajar.
-     </p>
-     <br>
-     <br>
-     <a class="btn" href="#media">
-      MULAI PEMBELAJARAN &rarr;
-     </a>
-     <a class="btn secondary" href="#materi">
-      LIHAT MATERI
-     </a>
-    </div>
-    <div class="hero-card">
-    <img
-        src="gambar_home.png"
-        alt="Pengukuran Total Station hingga peta topografi"
-    >
-    </div>
-   </div>
-  </header>
+    async function renderBookPage(bookId) {
+      const book = books[bookId];
 
-  <section class="cptp" id="cptp">
-   <div class="container cptp-wrap">
-    <h2 class="title">CP &amp; TP</h2>
-    <div class="line"></div>
+      if (!book.pdf) return;
 
-    <div class="cptp-tabs">
-     <button class="cptp-tab active" type="button" aria-selected="true" onclick="showCptp('cp', this)">
-      Capaian Pembelajaran
-     </button>
-     <button class="cptp-tab" type="button" aria-selected="false" onclick="showCptp('tp', this)">
-      Tujuan Pembelajaran
-     </button>
-    </div>
+      const canvas = document.getElementById("canvas-" + bookId);
+      const loading = document.getElementById("loading-" + bookId);
+      const context = canvas.getContext("2d");
 
-    <div class="cptp-content">
-     <div class="cptp-panel active" id="panel-cp">
-      <h3>Capaian Pembelajaran</h3>
-      <p>
-       Pada akhir fase F, peserta didik mampu memantapkan passion dan vision untuk merencanakan dan melaksanakan pengukuran dan survei topografi jalan dan jembatan, menggambar konstruksi jalan dan jembatan, menghitung biaya pekerjaan, merencanakan dan melaksanakan pekerjaan konstruksi jalan dan jembatan, serta membuat presentasi desain konstruksi jalan dan jembatan sederhana. 
-      </p>
-     </div>
+      try {
+        const page = await book.pdf.getPage(book.page);
 
-     <div class="cptp-panel" id="panel-tp">
-      <h3>Tujuan Pembelajaran</h3>
-      <h5>Setelah mengikuti pembelajaran, siswa diharapkan mampu:</h5>
-      <ol>
-       <li>Menyusun jobsheet pengukuran poligon tertutup.</li>
-       <li>Melaksanakan pengukuran poligon tertutup menggunakan Total Station.</li>
-       <li>Mengolah dan menganalisis data hasil pengukuran melalui ArcGIS.</li>
-       <li>Memeriksa dan mengevaluasi ketelitian hasil pengukuran.</li>
-       <li>Menghasilkan peta topografi digital dari hasil pengukuran.</li>
-       <li>Menyusun laporan hasil proyek pengukuran poligon tertutup.</li>
-      </ol>
-     </div>
-    </div>
-   </div>
-  </section>
+        const stage = document.querySelector(
+          "#book-" + bookId + " .book-stage"
+        );
 
+        const maxWidth = Math.max(250, stage.clientWidth - 25);
+        const maxHeight = Math.max(250, window.innerHeight * .65);
 
-  <section class="flow" id="alur">
-   <div class="container">
-    <h2 class="title">
-     Alur Pembelajaran
-    </h2>
-    <div class="line"></div>
-    <p class="flow-intro">
-     Ikuti tahapan pembelajaran secara berurutan, mulai dari persiapan,
-     praktik pengukuran, observasi, pemeriksaan hasil, hingga pengolahan
-     data dan penyajian peta topografi digital.
-    </p>
+        const originalViewport = page.getViewport({
+          scale: 1
+        });
 
-    <div class="flow-grid">
-     <div class="flow-card">
-      <span class="flow-number">01</span>
-      <h3>Pengenalan &amp; Demonstrasi</h3>
-      <p>
-       Memahami konsep pengukuran poligon tertutup dan mengamati demonstrasi
-       penggunaan Total Station.
-      </p>
-     </div>
+        const scale = Math.min(
+          maxWidth / originalViewport.width,
+          maxHeight / originalViewport.height,
+          1.7
+        );
 
-     <div class="flow-card">
-      <span class="flow-number">02</span>
-      <h3>Persiapan Proyek</h3>
-      <p>
-       Menentukan area pengukuran, membuat sketsa kerja, menyusun jobsheet,
-       dan membagi peran dalam kelompok.
-      </p>
-     </div>
+        const viewport = page.getViewport({
+          scale: scale
+        });
 
-     <div class="flow-card">
-      <span class="flow-number">03</span>
-      <h3>Praktik &amp; Observasi</h3>
-      <p>
-       Kelompok melakukan pengukuran, sementara kelompok lain mengamati
-       tahapan praktik dan mencatat hasil pengamatan.
-      </p>
-      <a
-       class="mini-btn"
-       href="Lembar%20Observasi%20Siswa.pdf"
-       target="_blank"
-      >
-       ↓ LEMBAR OBSERVASI
-      </a>
-     </div>
+        const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
 
-     <div class="flow-card">
-      <span class="flow-number">04</span>
-      <h3>Instalasi ArcGIS</h3>
-      <p>
-       Menyiapkan dan menginstal ArcGIS sebagai perangkat lunak yang akan
-       digunakan untuk mengolah data hasil pengukuran.
-      </p>
-     </div>
+        canvas.width = Math.floor(viewport.width * pixelRatio);
+        canvas.height = Math.floor(viewport.height * pixelRatio);
 
-     <div class="flow-card">
-      <span class="flow-number">05</span>
-      <h3>Pemeriksaan Hasil</h3>
-      <p>
-       Memasukkan dan memvisualisasikan data untuk memeriksa kesesuaian
-       hasil pengukuran dengan sketsa dan kondisi lapangan.
-      </p>
-     </div>
+        canvas.style.width = Math.floor(viewport.width) + "px";
+        canvas.style.height = Math.floor(viewport.height) + "px";
 
-     <div class="flow-card">
-      <span class="flow-number">06</span>
-      <h3>Perbaikan &amp; Pengukuran Ulang</h3>
-      <p>
-       Jika ditemukan kesalahan, kelompok memperbaiki prosedur dan melakukan
-       pengukuran ulang sesuai kebutuhan.
-      </p>
-     </div>
+        context.setTransform(
+          pixelRatio, 0, 0, pixelRatio, 0, 0
+        );
 
-     <div class="flow-card">
-      <span class="flow-number">07</span>
-      <h3>Instalasi ArcGIS</h3>
-      <p>
-       Mengolah data hasil pengukuran, termasuk titik, koordinat, elevasi,
-       kontur, label, dan layout peta.
-      </p>
-     </div>
+        await page.render({
+          canvasContext: context,
+          viewport: viewport
+        }).promise;
 
-     <div class="flow-card">
-      <span class="flow-number">08</span>
-      <h3>Peta Topografi Digital</h3>
-      <p>
-       Menyajikan hasil pengolahan menjadi peta topografi digital sebagai
-       produk akhir proyek.
-      </p>
-     </div>
-    </div>
+        loading.hidden = true;
+        canvas.hidden = false;
 
-    <div class="flow-final">
-     <h3>Produk Akhir</h3>
-     <p>
-      Jobsheet/laporan hasil praktik dan peta topografi digital hasil
-      pengukuran serta pengolahan data.
-     </p>
-    </div>
-   </div>
-  </section>
+        updateBookControls(bookId);
 
-  <section class="media" id="media">
-   <div class="container">
-    <h2 class="title">
-     Media Pembelajaran
-    </h2>
-    <div class="line">
-    </div>
-    <p class="intro">
-     Gunakan media berikut secara berurutan untuk mengikuti proses praktik dari pengukuran lapangan, persiapan ArcGIS, hingga penyusunan peta topografi digital.
-    </p>
-    <div class="cards">
-    <div class="card video-card">
-     <div class="video-frame">
-      <iframe src="https://www.youtube.com/embed/VIDEO_TOTAL_STATION"
-       title="Video Pengukuran Total Station"
-       loading="lazy"
-       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-       allowfullscreen></iframe>
-     </div>
-     <div class="video-info">
-      <div class="icon">🎯</div>
-      <h3>Pengukuran Total Station</h3>
-      <p>
-       Video panduan praktik pengukuran poligon tertutup menggunakan Total Station,
-       termasuk STN, BS, FS, dan perpindahan alat.
-      </p>
-     </div>
-    </div>
+      } catch (error) {
+        console.error("Gagal menampilkan halaman PDF:", error);
 
-    <div class="card video-card">
-     <div class="video-frame">
-      <iframe src="https://www.youtube.com/embed/VIDEO_ARCGIS"
-       title="Video Instalasi ArcGIS"
-       loading="lazy"
-       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-       allowfullscreen></iframe>
-     </div>
-     <div class="video-info">
-      <div class="icon">💻</div>
-      <h3>Instalasi Aplikasi ArcGIS</h3>
-      <p>
-       Video panduan instalasi dan persiapan ArcGIS sebelum digunakan
-       untuk mengolah data hasil pengukuran Total Station.
-      </p>
-     </div>
-    </div>
-
-    <div class="card video-card">
-     <div class="video-frame">
-      <iframe src="https://www.youtube.com/embed/VIDEO_PETA_TOPOGRAFI"
-       title="Video Pembuatan Peta Topografi"
-       loading="lazy"
-       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-       allowfullscreen></iframe>
-     </div>
-     <div class="video-info">
-      <div class="icon">🗺️</div>
-      <h3>Pembuatan Peta Topografi</h3>
-      <p>
-       Video lanjutan untuk menyusun hasil pengolahan menjadi peta topografi digital
-       yang siap disajikan.
-      </p>
-     </div>
-    </div>
-   </div>
-</section>
-  <section class="materials" id="materi">
-   <div class="container">
-    <h2 class="title">
-     Materi
-    </h2>
-    <div class="line">
-    </div>
-    <p class="intro">
-     Materi disusun untuk mendampingi praktik. Bahan ajar dasar menjelaskan survei topografi dan poligon, sedangkan materi peta topografi membantu siswa memahami produk akhir pengolahan data.
-    </p>
-    <div class="material-grid">
-     <div class="material-card">
-      <span class="badge">
-       01
-      </span>
-      <h3>
-       Materi Dasar
-      </h3>
-      <p>
-       Konsep pengukuran dan survei jalan dan jembatan, survei topografi, metode poligon, serta pengantar pengukuran poligon tertutup menggunakan Total Station.
-      </p>
-      <a class="btn" href="materi_dasar.pdf" target="_blank">
-       BUKA MATERI &rarr;
-      </a>
-     </div>
-     <div class="material-card">
-      <span class="badge">
-       02
-      </span>
-      <h3>
-       Jobsheet Praktik
-      </h3>
-      <p>
-       Panduan praktik pengukuran poligon tertutup, mulai dari pembagian tugas, alat dan bahan, langkah kerja, pencatatan data, hingga pemeriksaan hasil.
-      </p>
-      <a class="btn" href="template_jobsheet.pdf" target="_blank">
-       BUKA JOBSHEET &rarr;
-      </a>
-     </div>
-     <div class="material-card">
-      <span class="badge">
-       03
-      </span>
-      <h3>
-       Peta Topografi
-      </h3>
-      <p>
-       Pengenalan peta topografi, garis kontur, jenis penyajian, proses pembuatan, dan pemanfaatannya dalam teknik sipil dan konstruksi.
-      </p>
-      <a class="btn" href="materi_peta_topografi.pdf" target="_blank">
-       BUKA MATERI &rarr;
-      </a>
-     </div>
-    </div>
-   </div>
-  </section>
-  <section class="pdf-section">
-   <div class="container">
-    <h2 class="title">
-     Materi dalam Tampilan PDF
-    </h2>
-    <div class="line">
-    </div>
-    <div class="pdf-card">
-     <div class="pdf-head">
-      <h3>
-       Materi Dasar Pengukuran dan Survei
-      </h3>
-      <p>
-       Materi dasar untuk memahami konsep sebelum praktik.
-      </p>
-     </div>
-     <div class="pdf-viewer">
-      <iframe src="materi_dasar.pdf" title="Materi dasar">
-      </iframe>
-     </div>
-     <div class="pdf-actions">
-      <p>
-       PDF dapat dibaca langsung dan dibuka pada tab baru.
-      </p>
-      <a class="btn blue" href="materi_dasar.pdf" target="_blank">
-       BUKA PENUH &rarr;
-      </a>
-     </div>
-    </div>
-    <div class="pdf-card">
-     <div class="pdf-head">
-      <h3>
-       Jobsheet Pengukuran Poligon Tertutup
-      </h3>
-      <p>
-       Panduan atau langkah-langkah sebagai acuan sebelum praktik.
-      </p>
-     </div>
-     <div class="pdf-viewer">
-      <iframe src="template_jobsheet.pdf" title="Jobsheet Pengukuran Poligon Tertutup">
-      </iframe>
-     </div>
-     <div class="pdf-actions">
-      <p>
-       PDF dapat dibaca langsung dan dibuka pada tab baru.
-      </p>
-      <a class="btn blue" href="template_jobsheet.pdf" target="_blank">
-       BUKA PENUH &rarr;
-      </a>
-     </div>
-    </div>
-    <div class="pdf-card">
-     <div class="pdf-head">
-      <h3>
-       Materi Peta Topografi
-      </h3>
-      <p>
-       Materi tentang bentuk penyajian, kontur, elevasi, GIS, dan penggunaan peta topografi.
-      </p>
-     </div>
-     <div class="pdf-viewer">
-      <iframe src="materi_peta_topografi.pdf" title="Materi peta topografi">
-      </iframe>
-     </div>
-     <div class="pdf-actions">
-      <p>
-       Gunakan materi ini sebelum menyusun hasil akhir peta.
-      </p>
-      <a class="btn blue" href="materi_peta_topografi.pdf" target="_blank">
-       BUKA PENUH &rarr;
-      </a>
-     </div>
-    </div>
-   </div>
-  </section>
-  <section class="template" id="template">
-   <div class="container">
-    <h2 class="title">
-     Template Jobsheet
-    </h2>
-    <div class="line">
-    </div>
-    <p class="intro">
-     Template ini digunakan siswa untuk menyusun dan melengkapi pekerjaan praktik. Setelah selesai, file dikumpulkan melalui halaman pengumpulan tugas.
-    </p>
-    <div class="template-box">
-     <div class="action-card">
-      <h3>
-       📄 Template Editable
-      </h3>
-      <p>
-       Gunakan file Word ini untuk mengisi identitas kelompok, langkah kerja, data hasil pengukuran, dokumentasi, refleksi, dan bagian lain sesuai petunjuk.
-      </p>
-      <a class="btn" download="" href="template_jobsheet_editable.docx">
-       &darr; DOWNLOAD WORD
-      </a>
-     </div>
-     <div class="action-card">
-      <h3>
-       👀 Versi PDF
-      </h3>
-      <p>
-       Gunakan versi PDF sebagai acuan tampilan dan struktur lembar kerja praktik.
-      </p>
-      <a class="btn blue" href="template_jobsheet.pdf" target="_blank">
-       BUKA PDF &rarr;
-      </a>
-     </div>
-    </div>
-   </div>
-  </section>
-  <section class="submit" id="pengumpulan">
-   <div class="container">
-    <h2 class="title">
-     Pengumpulan Tugas
-    </h2>
-    <div class="line">
-    </div>
-    <p class="intro" style="color:#e8f7ff">
-     Setelah pekerjaan selesai, kumpulkan file melalui tautan yang disediakan.
-    <div class="submit-grid">
-     <div class="submit-card">
-      <h3>
-       📋 Pengumpulan Jobsheet
-      </h3>
-      <p>
-       Upload jobsheet yang telah dikerjakan sesuai format dan ketentuan yang diberikan.
-      </p>
-      <a class="btn" href="#" onclick="return false">
-       KUMPULKAN JOBSHEET &rarr;
-      </a>
-     </div>
-     <div class="submit-card">
-      <h3>
-       🗺️ Pengumpulan Peta Topografi
-      </h3>
-      <p>
-       Upload hasil peta topografi digital yang telah dibuat menggunakan ArcGIS.
-      </p>
-      <a class="btn" href="#" onclick="return false">
-       KUMPULKAN PETA &rarr;
-      </a>
-     </div>
-    </div>
-   </div>
-  </section>
-  <section class="support" id="pendukung">
-   <div class="container">
-    <h2 class="title">
-     Bahan Pendukung
-    </h2>
-    <div class="line">
-    </div>
-    <p class="intro">
-     Silahkan nduh file yang diperlukan selama praktik, seperti lembar observasi, akses ArcGIS, dan referensi pendukung.
-    </p>
-
-    <div class="support-grid three">
-     <div class="support-card">
-      <h3>
-       👀 Lembar Observasi
-      </h3>
-      <p>
-      Lembar observasi digunakan saat kelompok lain melakukan praktik untuk mencatat tahapan,
-       hasil pengamatan, temuan, catatan umum, dan refleksi observer.
-      </p>
-      <a
-       class="btn"
-       href="Lembar%20Observasi%20Siswa.pdf"
-       target="_blank"
-      >
-       BUKA LEMBAR OBSERVASI &rarr;
-      </a>
-     </div>
-
-     <div class="support-card">
-      <h3>
-       💻 File / Akses ArcGIS
-      </h3>
-      <p>
-       Akses file atau sumber instalasi ArcGIS yang digunakan dalam pembelajaran
-       sebelum proses pengolahan data.
-      </p>
-      <a class="btn blue" href="#" onclick="return false">
-       AKSES ARCGIS &rarr;
-      </a>
-     </div>
-
-     <div class="support-card">
-      <h3>
-       📚 Referensi Tambahan
-      </h3>
-      <p>
-       Akses referensi, panduan singkat, atau dokumen pendukung lain yang
-       diperlukan selama pembelajaran.
-      </p>
-      <a class="btn" href="#" onclick="return false">
-       BUKA REFERENSI &rarr;
-      </a>
-     </div>
-    </div>
-   </div>
-  </section>
-  <section class="results" id="hasil">
-   <div class="container">
-    <h2 class="title">
-     Hasil Praktik
-    </h2>
-    <div class="line">
-    </div>
-    <p class="intro">
-     Galeri hasil pekerjaan yang sudah diperiksa dan dipilih untuk ditampilkan. Pengumpulan siswa tetap dilakukan melalui halaman Pengumpulan Tugas.
-    </p>
-    <div class="result-grid">
-     <div class="result-card">
-      <div class="result-icon">
-       📋
-      </div>
-      <h3>
-       Hasil Jobsheet
-      </h3>
-      <p>
-       Hasil jobsheet siswa/kelompok yang telah selesai dan dipilih untuk ditampilkan sebagai dokumentasi hasil praktik.
-      </p>
-      <a class="btn blue" href="#" onclick="return false">
-       LIHAT HASIL JOBSHEET &rarr;
-      </a>
-     </div>
-     <div class="result-card">
-      <div class="result-icon">
-       🗺️
-      </div>
-      <h3>
-       Hasil Peta Topografi
-      </h3>
-      <p>
-       Hasil peta topografi digital siswa/kelompok sebagai produk akhir pengolahan data.
-      </p>
-      <a class="btn blue" href="#" onclick="return false">
-       LIHAT HASIL PETA &rarr;
-      </a>
-     </div>
-    </div>
-    <div class="public-note">
-     <strong>
-      Alur publikasi:
-     </strong>
-     siswa mengumpulkan &rarr; guru memeriksa &rarr; hasil yang dipilih ditempatkan pada folder publik &rarr; website mengarah ke folder/hasil tersebut melalui Google Drive.
-    </div>
-   </div>
-  </section>
-  <section class="eval" id="evaluasi">
-   <div class="container">
-    <h2 class="title">
-     Evaluasi Pembelajaran
-    </h2>
-    <div class="line">
-    </div>
-    <p>
-     Setelah mempelajari materi dan menyelesaikan praktik, kerjakan kuis untuk mengukur pemahaman mengenai Total Station, pengolahan data ArcGIS, dan peta topografi.
-    </p>
-    <a class="btn" href="#" onclick="return false">
-     📝 MULAI KUIS &rarr;
-    </a>
-   </div>
-  </section>
-  <footer class="footer">
-   Konstruksi Jalan dan Jembatan &middot; Kelas XI &middot;
-   <strong>
-    Konstruksi Gedung dan Sanitasi
-   </strong>
-   <br>
-    <strong>
-    Karya :
-   </strong>
-    Apra Hazima Sunjaya
-  </footer>
- 
-  <script>
-    function toggleMenu() {
-      const links = document.getElementById("mainLinks");
-      const button = document.querySelector(".menu-toggle");
-
-      if (!links || !button) return;
-
-      const isOpen = links.classList.toggle("open");
-
-      button.setAttribute("aria-expanded", isOpen ? "true" : "false");
-      button.textContent = isOpen ? "✕" : "☰";
+        showBookError(
+          bookId,
+          "Halaman PDF tidak dapat ditampilkan. Silakan coba kembali."
+        );
+      }
     }
 
-    document.querySelectorAll(".links a").forEach(function(link) {
-      link.addEventListener("click", function() {
-        if (window.innerWidth <= 900) {
-          const links = document.getElementById("mainLinks");
-          const button = document.querySelector(".menu-toggle");
+    function showBookError(bookId, message) {
+      const loading = document.getElementById("loading-" + bookId);
+      const canvas = document.getElementById("canvas-" + bookId);
 
-          if (links) links.classList.remove("open");
+      loading.hidden = false;
+      canvas.hidden = true;
 
-          if (button) {
-            button.setAttribute("aria-expanded", "false");
-            button.textContent = "☰";
+      loading.textContent = message;
+      updateBookControls(bookId);
+    }
+
+    async function changePage(bookId, direction) {
+      const book = books[bookId];
+
+      if (!book.loaded || book.loading) return;
+
+      const nextPage = book.page + direction;
+
+      if (nextPage < 1 || nextPage > book.total) return;
+
+      const pageElement = document.getElementById("page-" + bookId);
+
+      pageElement.classList.remove("turn-next", "turn-prev");
+
+      void pageElement.offsetWidth;
+
+      pageElement.classList.add(
+        direction > 0 ? "turn-next" : "turn-prev"
+      );
+
+      book.page = nextPage;
+
+      await new Promise(resolve => setTimeout(resolve, 150));
+
+      await renderBookPage(bookId);
+
+      pageElement.classList.remove("turn-next", "turn-prev");
+    }
+
+    /* =================================
+       INISIALISASI FLIPBOOK
+    ================================= */
+
+    document.addEventListener("DOMContentLoaded", () => {
+      updatePageNavigation();
+
+      loadBook("dasar");
+
+      window.addEventListener("resize", () => {
+        const activeBookTab = document.querySelector(".book-tab.active");
+
+        if (activeBookTab) {
+          const bookId = activeBookTab.dataset.book;
+
+          if (books[bookId].loaded) {
+            renderBookPage(bookId);
           }
         }
       });
     });
 
-    window.addEventListener("resize", function() {
-      if (window.innerWidth > 900) {
-        const links = document.getElementById("mainLinks");
-        const button = document.querySelector(".menu-toggle");
-
-        if (links) links.classList.remove("open");
-
-        if (button) {
-          button.setAttribute("aria-expanded", "false");
-          button.textContent = "☰";
-        }
-      }
-    });
-
-    function showCptp(type, button) {
-      document.querySelectorAll(".cptp-tab").forEach(function(tab) {
-        tab.classList.remove("active");
-        tab.setAttribute("aria-selected", "false");
-      });
-
-      document.querySelectorAll(".cptp-panel").forEach(function(panel) {
-        panel.classList.remove("active");
-      });
-
-      button.classList.add("active");
-      button.setAttribute("aria-selected", "true");
-
-      const panel = document.getElementById("panel-" + type);
-      if (panel) panel.classList.add("active");
-    }
   </script>
 
-  </body>
+</body>
 </html>
