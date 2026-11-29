@@ -6,8 +6,6 @@
   <meta name="theme-color" content="#0b3b5c">
   <title>Digital KJJ | Media Pembelajaran Konstruksi Jalan dan Jembatan</title>
 
-  <!-- PDF.js untuk menampilkan PDF dalam bentuk flipbook -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
   <style>
     :root {
@@ -767,92 +765,70 @@
       font-size: 11px;
     }
 
-    /* Tampilan buku terbuka: dua halaman berdampingan */
     .book-stage {
       min-height: 500px;
       display: flex;
       justify-content: center;
       align-items: center;
-      perspective: 1800px;
+      perspective: 1500px;
       padding: 8px;
+    }
+
+    /* Flipbook FlipHTML5: dua halaman dan animasi dikelola oleh FlipHTML5 */
+    .flipbook-embed {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 5 / 3;
+      min-height: 420px;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 12px 30px rgba(20,55,75,.16);
+    }
+
+    .flipbook-embed iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
     }
 
     .book-page {
       position: relative;
-      width: min(100%, 1120px);
-      min-height: 460px;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      background: #d5e5ed;
-      border-radius: 8px 12px 12px 8px;
-      box-shadow: 0 20px 45px rgba(20,55,75,.24);
+      width: min(100%,760px);
+      min-height: 450px;
+      background: white;
+      border-radius: 5px 13px 13px 5px;
+      box-shadow:
+        0 18px 40px rgba(20,55,75,.2),
+        inset 8px 0 12px rgba(0,0,0,.04);
+      display: flex;
+      justify-content: center;
+      align-items: center;
       overflow: hidden;
-      transform-origin: center;
-      transition: transform .28s ease, opacity .28s ease;
+      transform-origin: left center;
+      transition: transform .35s ease, opacity .35s ease;
     }
 
     .book-page.turn-next {
-      transform: rotateY(-3deg) translateX(-3px);
-      opacity: .88;
+      transform: rotateY(-9deg);
+      opacity: .75;
     }
 
     .book-page.turn-prev {
-      transform: rotateY(3deg) translateX(3px);
-      opacity: .88;
+      transform: rotateY(9deg);
+      opacity: .75;
     }
 
-    .book-leaf {
-      min-width: 0;
-      min-height: 460px;
-      background: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .book-leaf.left {
-      border-right: 1px solid #d7dfe4;
-      box-shadow: inset -12px 0 18px -18px rgba(0,0,0,.55);
-    }
-
-    .book-leaf.right {
-      box-shadow: inset 12px 0 18px -18px rgba(0,0,0,.55);
-    }
-
-    .book-leaf canvas {
+    .book-page canvas {
       display: block;
       max-width: 100%;
       max-height: 76vh;
       width: auto;
       height: auto;
       object-fit: contain;
-    }
-
-    .book-spine {
-      position: absolute;
-      z-index: 2;
-      top: 0;
-      bottom: 0;
-      left: 50%;
-      width: 14px;
-      transform: translateX(-50%);
-      pointer-events: none;
-      background: linear-gradient(90deg, rgba(0,0,0,.10),
-        rgba(255,255,255,.7) 45%, rgba(0,0,0,.10));
-    }
-
-    .book-leaf.blank {
-      background: linear-gradient(90deg, #fdfdfd, #f7f8f9);
-    }
-
-    @media(max-width:700px) {
-      .book-stage { min-height: 330px; padding: 0; }
-      .book-page { min-height: 300px; }
-      .book-leaf { min-height: 300px; }
-      .book-leaf canvas { max-height: 58vh; }
-      .book-spine { width: 8px; }
     }
 
     .book-loading {
@@ -1184,6 +1160,11 @@
         min-height: 350px;
       }
 
+      .flipbook-embed {
+        min-height: 380px;
+        aspect-ratio: 4 / 3;
+      }
+
       .book-page {
         min-height: 300px;
       }
@@ -1237,6 +1218,11 @@
       .book-stage {
         min-height: 280px;
         padding: 0;
+      }
+
+      .flipbook-embed {
+        min-height: 340px;
+        aspect-ratio: 3 / 4;
       }
 
       .book-page {
@@ -1795,35 +1781,15 @@
               </div>
             </div>
 
-            <div class="book-stage">
-              <div class="book-page" id="page-dasar">
-                <div class="book-leaf left" id="leaf-dasar-left">
-                  <div class="book-loading" id="loading-dasar">Memuat materi dasar...</div>
-                  <canvas id="canvas-dasar-left" hidden></canvas>
-                </div>
-                <div class="book-leaf right" id="leaf-dasar-right">
-                  <canvas id="canvas-dasar-right" hidden></canvas>
-                </div>
-                <div class="book-spine" aria-hidden="true"></div>
-              </div>
-            </div>
-
-            <div class="book-controls">
-              <button onclick="changePage('dasar',-1)" id="prev-dasar">
-                ← Sebelumnya
-              </button>
-              <div class="page-indicator" id="indicator-dasar">
-                Halaman 0 / 0
-              </div>
-              <button onclick="changePage('dasar',1)" id="next-dasar">
-                Selanjutnya →
-              </button>
-            </div>
-
-            <div class="book-actions">
-              <a class="btn btn-blue" href="materi_dasar.pdf" target="_blank" rel="noopener">
-                BUKA PDF PENUH ↗
-              </a>
+            <div class="flipbook-embed">
+              <iframe
+                src="https://online.fliphtml5.com/lakfe/materi_dasar/#p=2"
+                title="materi_dasar"
+                loading="lazy"
+                allowfullscreen
+                allow="fullscreen"
+                referrerpolicy="strict-origin-when-cross-origin">
+              </iframe>
             </div>
           </div>
         </div>
@@ -1838,35 +1804,15 @@
               </div>
             </div>
 
-            <div class="book-stage">
-              <div class="book-page" id="page-jobsheet">
-                <div class="book-leaf left" id="leaf-jobsheet-left">
-                  <div class="book-loading" id="loading-jobsheet">Memuat jobsheet praktik...</div>
-                  <canvas id="canvas-jobsheet-left" hidden></canvas>
-                </div>
-                <div class="book-leaf right" id="leaf-jobsheet-right">
-                  <canvas id="canvas-jobsheet-right" hidden></canvas>
-                </div>
-                <div class="book-spine" aria-hidden="true"></div>
-              </div>
-            </div>
-
-            <div class="book-controls">
-              <button onclick="changePage('jobsheet',-1)" id="prev-jobsheet">
-                ← Sebelumnya
-              </button>
-              <div class="page-indicator" id="indicator-jobsheet">
-                Halaman 0 / 0
-              </div>
-              <button onclick="changePage('jobsheet',1)" id="next-jobsheet">
-                Selanjutnya →
-              </button>
-            </div>
-
-            <div class="book-actions">
-              <a class="btn btn-blue" href="template_jobsheet.pdf" target="_blank" rel="noopener">
-                BUKA PDF PENUH ↗
-              </a>
+            <div class="flipbook-embed">
+              <iframe
+                src="https://online.fliphtml5.com/lakfe/template_jobsheet/#p=2"
+                title="template_jobsheet"
+                loading="lazy"
+                allowfullscreen
+                allow="fullscreen"
+                referrerpolicy="strict-origin-when-cross-origin">
+              </iframe>
             </div>
           </div>
         </div>
@@ -1881,35 +1827,15 @@
               </div>
             </div>
 
-            <div class="book-stage">
-              <div class="book-page" id="page-topografi">
-                <div class="book-leaf left" id="leaf-topografi-left">
-                  <div class="book-loading" id="loading-topografi">Memuat materi peta topografi...</div>
-                  <canvas id="canvas-topografi-left" hidden></canvas>
-                </div>
-                <div class="book-leaf right" id="leaf-topografi-right">
-                  <canvas id="canvas-topografi-right" hidden></canvas>
-                </div>
-                <div class="book-spine" aria-hidden="true"></div>
-              </div>
-            </div>
-
-            <div class="book-controls">
-              <button onclick="changePage('topografi',-1)" id="prev-topografi">
-                ← Sebelumnya
-              </button>
-              <div class="page-indicator" id="indicator-topografi">
-                Halaman 0 / 0
-              </div>
-              <button onclick="changePage('topografi',1)" id="next-topografi">
-                Selanjutnya →
-              </button>
-            </div>
-
-            <div class="book-actions">
-              <a class="btn btn-blue" href="materi_peta_topografi.pdf" target="_blank" rel="noopener">
-                BUKA PDF PENUH ↗
-              </a>
+            <div class="flipbook-embed">
+              <iframe
+                src="https://online.fliphtml5.com/lakfe/materi_peta_topografi/#p=2"
+                title="materi_peta_topografi"
+                loading="lazy"
+                allowfullscreen
+                allow="fullscreen"
+                referrerpolicy="strict-origin-when-cross-origin">
+              </iframe>
             </div>
           </div>
         </div>
@@ -2409,189 +2335,25 @@
     overlay.addEventListener("click", closeMobileMenu);
 
     /* =================================
-       PEMILIHAN FLIPBOOK
+       PEMILIHAN BUKU DIGITAL FLIPHTML5
     ================================= */
 
     function selectBook(bookId) {
       document.querySelectorAll(".book-tab").forEach(tab => {
-        tab.classList.toggle(
-          "active",
-          tab.dataset.book === bookId
-        );
+        tab.classList.toggle("active", tab.dataset.book === bookId);
       });
 
       document.querySelectorAll(".book-panel").forEach(panel => {
-        panel.classList.toggle(
-          "active",
-          panel.id === "book-" + bookId
-        );
+        panel.classList.toggle("active", panel.id === "book-" + bookId);
       });
-
-      loadBook(bookId);
     }
 
     document.querySelectorAll(".book-tab").forEach(tab => {
-      tab.addEventListener("click", () => {
-        selectBook(tab.dataset.book);
-      });
+      tab.addEventListener("click", () => selectBook(tab.dataset.book));
     });
-
-    /* =================================
-       PDF.JS FLIPBOOK - DUA HALAMAN
-    ================================= */
-
-    if (window.pdfjsLib) {
-      pdfjsLib.GlobalWorkerOptions.workerSrc =
-        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-    }
-
-    const books = {
-      dasar: { url: "materi_dasar.pdf", pdf: null, page: 1, total: 0, loading: false, loaded: false },
-      jobsheet: { url: "template_jobsheet.pdf", pdf: null, page: 1, total: 0, loading: false, loaded: false },
-      topografi: { url: "materi_peta_topografi.pdf", pdf: null, page: 1, total: 0, loading: false, loaded: false }
-    };
-
-    function updateBookControls(bookId) {
-      const book = books[bookId];
-      const lastPage = Math.min(book.page + 1, book.total);
-      const indicator = document.getElementById("indicator-" + bookId);
-
-      indicator.textContent = book.total
-        ? (book.page === lastPage
-            ? `Halaman ${book.page} / ${book.total}`
-            : `Halaman ${book.page}–${lastPage} / ${book.total}`)
-        : "Halaman 0 / 0";
-
-      document.getElementById("prev-" + bookId).disabled =
-        !book.loaded || book.page <= 1;
-      document.getElementById("next-" + bookId).disabled =
-        !book.loaded || book.page + 1 >= book.total;
-    }
-
-    async function loadBook(bookId) {
-      const book = books[bookId];
-      if (book.loaded || book.loading) return;
-
-      if (!window.pdfjsLib) {
-        showBookError(bookId, "PDF.js belum berhasil dimuat. Periksa koneksi internet lalu muat ulang halaman.");
-        return;
-      }
-
-      book.loading = true;
-      document.getElementById("loading-" + bookId).textContent = "Sedang memuat dokumen PDF...";
-
-      try {
-        const task = pdfjsLib.getDocument({ url: book.url });
-        book.pdf = await task.promise;
-        book.total = book.pdf.numPages;
-        book.page = 1;
-        book.loaded = true;
-        book.loading = false;
-        await renderBookSpread(bookId);
-      } catch (error) {
-        console.error("Gagal memuat PDF:", bookId, error);
-        book.loading = false;
-        showBookError(bookId, "PDF tidak dapat dimuat. Pastikan file PDF ada di folder yang sama dan nama filenya sama persis.");
-      }
-    }
-
-    async function renderSingleBookPage(bookId, pageNumber, side) {
-      const book = books[bookId];
-      const canvas = document.getElementById(`canvas-${bookId}-${side}`);
-      const leaf = document.getElementById(`leaf-${bookId}-${side}`);
-
-      if (pageNumber > book.total) {
-        canvas.hidden = true;
-        leaf.classList.add("blank");
-        return;
-      }
-
-      leaf.classList.remove("blank");
-      const page = await book.pdf.getPage(pageNumber);
-      const stage = document.querySelector(`#book-${bookId} .book-stage`);
-      const availableWidth = Math.max(150, (stage.clientWidth - 55) / 2);
-      const maxHeight = Math.max(220, window.innerHeight * .68);
-      const original = page.getViewport({ scale: 1 });
-      const scale = Math.min(availableWidth / original.width, maxHeight / original.height, 1.6);
-      const viewport = page.getViewport({ scale });
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
-      const context = canvas.getContext("2d");
-
-      canvas.width = Math.floor(viewport.width * ratio);
-      canvas.height = Math.floor(viewport.height * ratio);
-      canvas.style.width = `${Math.floor(viewport.width)}px`;
-      canvas.style.height = `${Math.floor(viewport.height)}px`;
-      context.setTransform(ratio, 0, 0, ratio, 0, 0);
-
-      await page.render({ canvasContext: context, viewport }).promise;
-      canvas.hidden = false;
-    }
-
-    async function renderBookSpread(bookId) {
-      const book = books[bookId];
-      if (!book.pdf) return;
-
-      const loading = document.getElementById("loading-" + bookId);
-      try {
-        await Promise.all([
-          renderSingleBookPage(bookId, book.page, "left"),
-          renderSingleBookPage(bookId, book.page + 1, "right")
-        ]);
-        loading.hidden = true;
-        updateBookControls(bookId);
-      } catch (error) {
-        console.error("Gagal menampilkan dua halaman PDF:", bookId, error);
-        showBookError(bookId, "Halaman PDF tidak dapat ditampilkan. Muat ulang halaman dan coba kembali.");
-      }
-    }
-
-    function showBookError(bookId, message) {
-      const loading = document.getElementById("loading-" + bookId);
-      loading.hidden = false;
-      loading.textContent = message;
-      document.getElementById("canvas-" + bookId + "-left").hidden = true;
-      document.getElementById("canvas-" + bookId + "-right").hidden = true;
-      updateBookControls(bookId);
-    }
-
-    async function changePage(bookId, direction) {
-      const book = books[bookId];
-      if (!book.loaded || book.loading) return;
-
-      const nextPage = book.page + direction * 2;
-      if (nextPage < 1 || nextPage > book.total) return;
-
-      const spread = document.getElementById("page-" + bookId);
-      spread.classList.remove("turn-next", "turn-prev");
-      void spread.offsetWidth;
-      spread.classList.add(direction > 0 ? "turn-next" : "turn-prev");
-
-      book.page = nextPage;
-      await new Promise(resolve => setTimeout(resolve, 160));
-      await renderBookSpread(bookId);
-      spread.classList.remove("turn-next", "turn-prev");
-    }
-
-    /* =================================
-       INISIALISASI FLIPBOOK
-    ================================= */
 
     document.addEventListener("DOMContentLoaded", () => {
       updatePageNavigation();
-
-      loadBook("dasar");
-
-      window.addEventListener("resize", () => {
-        const activeBookTab = document.querySelector(".book-tab.active");
-
-        if (activeBookTab) {
-          const bookId = activeBookTab.dataset.book;
-
-          if (books[bookId].loaded) {
-            renderBookSpread(bookId);
-          }
-        }
-      });
     });
 
   </script>
