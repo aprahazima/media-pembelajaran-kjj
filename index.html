@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b3b5c">
   <title>Digital KJJ | Media Pembelajaran Konstruksi Jalan dan Jembatan</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
 
   <style>
@@ -57,7 +58,7 @@
     ========================= */
 
     .sidebar {
-      width: 265px;
+      width: 250px;
       height: 100vh;
       position: fixed;
       left: 0;
@@ -140,7 +141,8 @@
     .nav-icon {
       width: 23px;
       text-align: center;
-      font-size: 17px;
+      font-size: 16px;
+      color: #ffd84d;
     }
 
     .sidebar-bottom {
@@ -161,7 +163,7 @@
     ========================= */
 
     .main {
-      margin-left: 265px;
+      margin-left: 250px;
       min-height: 100vh;
     }
 
@@ -170,9 +172,10 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(255,255,255,.94);
+      background: linear-gradient(105deg, #082f4b 0%, #176fa8 58%, #f2bd25 100%);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(255,255,255,.22);
+      color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -182,13 +185,14 @@
     .topbar-title {
       font-size: 13px;
       font-weight: 800;
-      color: var(--navy);
+      color: #ffffff;
     }
 
     .topbar-tag {
       padding: 8px 13px;
-      background: #fff5c8;
-      color: #755900;
+      background: linear-gradient(135deg, #fff2a8, #f7c52b);
+      color: #17364a;
+      border: 1px solid rgba(255,255,255,.55);
       border-radius: 20px;
       font-size: 11px;
       font-weight: 800;
@@ -318,15 +322,59 @@
     }
 
     .info-icon {
-      width: 48px;
-      height: 48px;
+      width: 52px;
+      height: 52px;
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 14px;
-      background: #e7f5fc;
-      font-size: 23px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #dff3ff, #b8e2f5);
+      color: #0b5d8c;
+      font-size: 25px;
       margin-bottom: 15px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.9);
+    }
+
+    /* Kartu pengenalan di beranda */
+    #page-beranda .grid-3 .info-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(48,126,169,.18);
+      background: linear-gradient(145deg, #ffffff 0%, #eaf7fd 100%);
+    }
+
+    #page-beranda .grid-3 .info-card:nth-child(2) {
+      background: linear-gradient(145deg, #ffffff 0%, #fff6d8 100%);
+      border-color: rgba(220,174,35,.28);
+    }
+
+    #page-beranda .grid-3 .info-card:nth-child(3) {
+      background: linear-gradient(145deg, #ffffff 0%, #e5f3fa 58%, #fff4cc 120%);
+    }
+
+    #page-beranda .grid-3 .info-card::after {
+      content: "";
+      position: absolute;
+      width: 110px;
+      height: 110px;
+      right: -48px;
+      top: -52px;
+      border-radius: 50%;
+      background: rgba(85,183,232,.12);
+      pointer-events: none;
+    }
+
+    #page-beranda .grid-3 .info-card:nth-child(2)::after {
+      background: rgba(247,197,43,.16);
+    }
+
+    #page-beranda .grid-3 .info-card .info-icon {
+      position: relative;
+      z-index: 1;
+    }
+
+    #page-beranda .grid-3 .info-card .info-icon i {
+      line-height: 1;
     }
 
     .info-card h3 {
@@ -400,8 +448,9 @@
       padding: 48px;
       color: white;
       background:
-        radial-gradient(circle at 90% 15%,rgba(247,197,43,.25),transparent 23%),
-        linear-gradient(125deg,#07314d,#176fa8 65%,#55b7e8);
+        radial-gradient(ellipse at 88% 12%, rgba(255,233,138,.62), transparent 24%),
+        radial-gradient(ellipse at 72% 100%, rgba(85,183,232,.42), transparent 34%),
+        linear-gradient(118deg, #062b45 0%, #0c527d 38%, #238bbd 72%, #f0bd2e 130%);
       box-shadow: 0 18px 40px rgba(11,59,92,.16);
     }
 
@@ -413,7 +462,7 @@
       right: -100px;
       bottom: -160px;
       border-radius: 50%;
-      background: rgba(247,197,43,.22);
+      background: linear-gradient(135deg, rgba(255,233,138,.55), rgba(247,197,43,.18));
     }
 
     .hero-content {
@@ -1103,11 +1152,11 @@
 
     @media(max-width:1050px) {
       .sidebar {
-        width: 235px;
+        width: 225px;
       }
 
       .main {
-        margin-left: 235px;
+        margin-left: 225px;
       }
 
       .content {
@@ -1276,52 +1325,52 @@
 
     <nav class="nav-menu" id="navMenu">
       <button class="nav-item active" data-page="beranda">
-        <span class="nav-icon">⌂</span> Beranda
+        <span class="nav-icon"><i class="bi bi-house-door-fill"></i></span> Beranda
       </button>
 
       <button class="nav-item" data-page="cptp">
-        <span class="nav-icon">🎯</span> CP dan TP
+        <span class="nav-icon"><i class="bi bi-bullseye"></i></span> CP dan TP
       </button>
 
       <button class="nav-item" data-page="alur">
-        <span class="nav-icon">🔄</span> Alur Pembelajaran
+        <span class="nav-icon"><i class="bi bi-signpost-split-fill"></i></span> Alur Pembelajaran
       </button>
 
       <button class="nav-item" data-page="media">
-        <span class="nav-icon">▶</span> Media Belajar
+        <span class="nav-icon"><i class="bi bi-play-circle-fill"></i></span> Media Belajar
       </button>
 
       <button class="nav-item" data-page="materi">
-        <span class="nav-icon">📚</span> Materi Pembelajaran
+        <span class="nav-icon"><i class="bi bi-journal-richtext"></i></span> Materi Pembelajaran
       </button>
 
       <button class="nav-item" data-page="jobsheet">
-        <span class="nav-icon">📋</span> Jobsheet Praktik
+        <span class="nav-icon"><i class="bi bi-clipboard2-check-fill"></i></span> Jobsheet Praktik
       </button>
 
       <div class="nav-label">Aktivitas Proyek</div>
 
       <button class="nav-item" data-page="pengumpulan">
-        <span class="nav-icon">📤</span> Pengumpulan Tugas
+        <span class="nav-icon"><i class="bi bi-cloud-arrow-up-fill"></i></span> Pengumpulan Tugas
       </button>
 
       <button class="nav-item" data-page="pendukung">
-        <span class="nav-icon">🧰</span> Bahan Pendukung
+        <span class="nav-icon"><i class="bi bi-tools"></i></span> Bahan Pendukung
       </button>
 
       <button class="nav-item" data-page="hasil">
-        <span class="nav-icon">🗺️</span> Hasil Praktik
+        <span class="nav-icon"><i class="bi bi-map-fill"></i></span> Hasil Praktik
       </button>
 
       <button class="nav-item" data-page="evaluasi">
-        <span class="nav-icon">✍️</span> Evaluasi
+        <span class="nav-icon"><i class="bi bi-clipboard-data-fill"></i></span> Evaluasi
       </button>
     </nav>
 
     <div class="sidebar-bottom">
       <strong>Digital KJJ</strong><br>
       Kelas XI · Fase F<br>
-      Konstruksi Gedung dan Sanitasi
+      Konstruksi Jalan dan Jembatan
     </div>
   </aside>
 
@@ -1332,7 +1381,7 @@
 
     <header class="topbar">
       <button class="mobile-menu" id="mobileMenu" aria-label="Buka menu">☰</button>
-      <div class="topbar-title" id="topbarTitle">Beranda Pembelajaran</div>
+      <div class="topbar-title" id="topbarTitle">DIGITAL KJJ</div>
       <div class="topbar-tag">KELAS XI · FASE F</div>
     </header>
 
@@ -1378,32 +1427,6 @@
           </div>
         </div>
 
-        <div class="welcome-grid">
-
-          <div class="welcome-highlight">
-            <h3>Selamat Belajar!</h3>
-            <p>
-              Website ini digunakan sebagai sumber belajar dan panduan
-              selama pelaksanaan proyek pengukuran poligon tertutup.
-              Gunakan menu di sebelah kiri untuk mengakses setiap bagian
-              pembelajaran secara berurutan.
-            </p>
-          </div>
-
-          <div class="welcome-stat">
-            <div class="stat-box">
-              <div class="stat-number">04</div>
-              <div class="stat-label">Pertemuan pembelajaran</div>
-            </div>
-
-            <div class="stat-box">
-              <div class="stat-number">05</div>
-              <div class="stat-label">Titik pengukuran poligon</div>
-            </div>
-          </div>
-
-        </div>
-
         <div style="margin-top:25px">
           <div class="page-heading">
             <div class="eyebrow">Pengenalan Pembelajaran</div>
@@ -1413,7 +1436,7 @@
           <div class="grid-3">
 
             <div class="info-card">
-              <div class="info-icon">📐</div>
+              <div class="info-icon"><i class="bi bi-rulers"></i></div>
               <h3>Pengukuran Lapangan</h3>
               <p>
                 Mempelajari dan melaksanakan pengukuran poligon tertutup
@@ -1422,7 +1445,7 @@
             </div>
 
             <div class="info-card">
-              <div class="info-icon">💻</div>
+              <div class="info-icon"><i class="bi bi-laptop"></i></div>
               <h3>Pengolahan Data</h3>
               <p>
                 Memeriksa dan mengolah data koordinat hasil pengukuran
@@ -1431,7 +1454,7 @@
             </div>
 
             <div class="info-card">
-              <div class="info-icon">🗺️</div>
+              <div class="info-icon"><i class="bi bi-map"></i></div>
               <h3>Peta Topografi Digital</h3>
               <p>
                 Menyajikan hasil pengolahan data dalam bentuk peta
@@ -2259,7 +2282,7 @@
     ];
 
     const pageTitles = {
-      beranda: "Beranda Pembelajaran",
+      beranda: "DIGITAL KJJ",
       cptp: "Capaian dan Tujuan Pembelajaran",
       alur: "Alur Pembelajaran",
       media: "Media Pembelajaran",
@@ -2293,8 +2316,7 @@
 
       currentPage = pageId;
 
-      document.getElementById("topbarTitle").textContent =
-        pageTitles[pageId] || "Digital KJJ";
+      document.getElementById("topbarTitle").textContent = "DIGITAL KJJ";
 
       updatePageNavigation();
 
