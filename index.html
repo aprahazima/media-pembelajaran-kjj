@@ -571,12 +571,17 @@
     ========================= */
 
     .learning-outcome {
-      background: white;
-      border: 1px solid var(--border);
+      background: linear-gradient(135deg, #ffffff 0%, #edf7ff 55%, #dceefa 100%);
+      border: 2px solid #f2ca55;
       border-radius: 19px;
       padding: 27px;
-      box-shadow: var(--shadow);
+      box-shadow: 0 12px 28px rgba(11,59,92,.11);
       margin-bottom: 18px;
+    }
+
+    .learning-outcome:nth-of-type(2) {
+      background: linear-gradient(135deg, #ffffff 0%, #fff8e3 58%, #ffedb5 100%);
+      border-color: #f2ca55;
     }
 
     .learning-outcome h3 {
@@ -612,11 +617,29 @@
 
     .flow-item {
       position: relative;
-      background: white;
-      border: 1px solid var(--border);
+      background: linear-gradient(135deg, #ffffff 0%, #eaf6ff 58%, #d9edf9 100%);
+      border: 2px solid #f2ca55;
       border-radius: 17px;
       padding: 22px;
-      box-shadow: var(--shadow);
+      box-shadow: 0 10px 25px rgba(11,59,92,.10);
+      transition: .2s ease;
+    }
+
+    .flow-item:nth-child(2) {
+      background: linear-gradient(135deg, #ffffff 0%, #fff8e5 58%, #ffedbd 100%);
+    }
+
+    .flow-item:nth-child(3) {
+      background: linear-gradient(135deg, #ffffff 0%, #e8f7f2 58%, #d2eee5 100%);
+    }
+
+    .flow-item:nth-child(4) {
+      background: linear-gradient(135deg, #ffffff 0%, #f2edff 58%, #e2dafa 100%);
+    }
+
+    .flow-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px rgba(11,59,92,.14);
     }
 
     .flow-item-top {
@@ -681,6 +704,12 @@
       min-width: 95px;
       color: var(--yellow-light);
       font-weight: 900;
+    }
+
+    /* Heading CP/TP dan Alur tanpa paragraf pengantar */
+    #page-cptp .page-heading,
+    #page-alur .page-heading {
+      margin-bottom: 24px;
     }
 
     /* =========================
@@ -1483,10 +1512,6 @@
           <div class="eyebrow">Dasar Pembelajaran</div>
           <h2 class="page-title">Capaian dan Tujuan Pembelajaran</h2>
           <div class="section-line"></div>
-          <p class="page-description">
-            Bagian ini memuat capaian pembelajaran dan tujuan yang
-            diharapkan dapat dicapai setelah mengikuti kegiatan proyek.
-          </p>
         </div>
 
         <div class="learning-outcome">
@@ -1527,11 +1552,6 @@
           <div class="eyebrow">Petunjuk Kegiatan</div>
           <h2 class="page-title">Alur Pembelajaran</h2>
           <div class="section-line"></div>
-          <p class="page-description">
-            Ikuti tahapan pembelajaran secara berurutan, mulai dari
-            pengenalan masalah, perencanaan proyek, praktik pengukuran,
-            pemeriksaan data, hingga pembuatan peta topografi digital.
-          </p>
         </div>
 
         <div class="flow-list">
@@ -1540,12 +1560,8 @@
             <div class="flow-item-top">
               <div class="flow-number">01</div>
               <div>
-                <h3>Pengenalan dan Demonstrasi</h3>
-                <p>
-                  Memahami konsep dasar survei topografi dan mengamati
-                  video tutorial pengukuran poligon tertutup menggunakan
-                  Total Station.
-                </p>
+                <h3>Pertemuan Pertama</h3>
+                <p>Pemahaman materi dasar, video tutorial, pembentukan kelompok, dan perencanaan proyek.</p>
               </div>
             </div>
           </div>
@@ -1554,12 +1570,8 @@
             <div class="flow-item-top">
               <div class="flow-number">02</div>
               <div>
-                <h3>Perencanaan Proyek</h3>
-                <p>
-                  Membentuk kelompok, menentukan area dan lima titik
-                  pengukuran, membuat sketsa poligon, serta membagi
-                  peran dan tanggung jawab anggota.
-                </p>
+                <h3>Pertemuan Kedua</h3>
+                <p>Kelompok 1 dan 2 melaksanakan praktik pengukuran. Kelompok 3 dan 4 melakukan observasi.</p>
               </div>
             </div>
           </div>
@@ -1568,12 +1580,8 @@
             <div class="flow-item-top">
               <div class="flow-number">03</div>
               <div>
-                <h3>Praktik dan Observasi</h3>
-                <p>
-                  Melaksanakan pengukuran secara bergiliran menggunakan
-                  Total Station, sedangkan kelompok lain melakukan
-                  observasi dengan lembar observasi.
-                </p>
+                <h3>Pertemuan Ketiga</h3>
+                <p>Kelompok 3 dan 4 melaksanakan praktik pengukuran. Kelompok 1 dan 2 melakukan observasi.</p>
               </div>
             </div>
           </div>
@@ -1582,105 +1590,12 @@
             <div class="flow-item-top">
               <div class="flow-number">04</div>
               <div>
-                <h3>Persiapan ArcGIS</h3>
-                <p>
-                  Memasang dan menyiapkan aplikasi ArcGIS pada perangkat
-                  masing-masing sebelum pertemuan pengolahan data.
-                </p>
+                <h3>Pertemuan Keempat</h3>
+                <p>Pemeriksaan data, pembelajaran pengolahan data ArcGIS, pembuatan peta, dan penyajian hasil proyek.</p>
               </div>
             </div>
           </div>
 
-          <div class="flow-item">
-            <div class="flow-item-top">
-              <div class="flow-number">05</div>
-              <div>
-                <h3>Pemeriksaan Data</h3>
-                <p>
-                  Memasukkan data hasil pengukuran ke ArcGIS dan
-                  memeriksa kelengkapan serta kesesuaian data sebelum
-                  dilakukan pengolahan lebih lanjut.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div class="flow-item">
-            <div class="flow-item-top">
-              <div class="flow-number">06</div>
-              <div>
-                <h3>Perbaikan Data</h3>
-                <p>
-                  Mengidentifikasi penyebab ketidaksesuaian data dan
-                  melakukan pengukuran ulang apabila diperlukan.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div class="flow-item">
-            <div class="flow-item-top">
-              <div class="flow-number">07</div>
-              <div>
-                <h3>Pengolahan Data dan Pembuatan Peta</h3>
-                <p>
-                  Mengolah data koordinat dan elevasi menggunakan
-                  ArcGIS untuk menghasilkan peta elevasi berwarna
-                  serta peta kontur.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div class="flow-item">
-            <div class="flow-item-top">
-              <div class="flow-number">08</div>
-              <div>
-                <h3>Penyajian Produk Akhir</h3>
-                <p>
-                  Menyusun peta topografi digital, melengkapi laporan
-                  proyek, memeriksa hasil, dan mempresentasikan produk.
-                </p>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-        <div class="flow-meetings">
-          <h3>Pembagian Kegiatan Empat Pertemuan</h3>
-
-          <div class="meeting-row">
-            <div class="meeting-label">Pertemuan 1</div>
-            <div>
-              Pengenalan masalah, pemahaman materi dasar, video tutorial,
-              pembentukan kelompok, dan perencanaan proyek.
-            </div>
-          </div>
-
-          <div class="meeting-row">
-            <div class="meeting-label">Pertemuan 2</div>
-            <div>
-              Kelompok 1 dan 2 melaksanakan praktik pengukuran.
-              Kelompok 3 dan 4 melakukan observasi.
-            </div>
-          </div>
-
-          <div class="meeting-row">
-            <div class="meeting-label">Pertemuan 3</div>
-            <div>
-              Kelompok 3 dan 4 melaksanakan praktik pengukuran.
-              Kelompok 1 dan 2 melakukan observasi.
-            </div>
-          </div>
-
-          <div class="meeting-row">
-            <div class="meeting-label">Pertemuan 4</div>
-            <div>
-              Pemeriksaan data, pembelajaran pengolahan data ArcGIS,
-              pembuatan peta, dan penyajian hasil proyek.
-            </div>
-          </div>
         </div>
 
       </section>
