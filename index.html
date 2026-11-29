@@ -767,49 +767,92 @@
       font-size: 11px;
     }
 
+    /* Tampilan buku terbuka: dua halaman berdampingan */
     .book-stage {
       min-height: 500px;
       display: flex;
       justify-content: center;
       align-items: center;
-      perspective: 1500px;
+      perspective: 1800px;
       padding: 8px;
     }
 
     .book-page {
       position: relative;
-      width: min(100%,760px);
-      min-height: 450px;
-      background: white;
-      border-radius: 5px 13px 13px 5px;
-      box-shadow:
-        0 18px 40px rgba(20,55,75,.2),
-        inset 8px 0 12px rgba(0,0,0,.04);
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      width: min(100%, 1120px);
+      min-height: 460px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      background: #d5e5ed;
+      border-radius: 8px 12px 12px 8px;
+      box-shadow: 0 20px 45px rgba(20,55,75,.24);
       overflow: hidden;
-      transform-origin: left center;
-      transition: transform .35s ease, opacity .35s ease;
+      transform-origin: center;
+      transition: transform .28s ease, opacity .28s ease;
     }
 
     .book-page.turn-next {
-      transform: rotateY(-9deg);
-      opacity: .75;
+      transform: rotateY(-3deg) translateX(-3px);
+      opacity: .88;
     }
 
     .book-page.turn-prev {
-      transform: rotateY(9deg);
-      opacity: .75;
+      transform: rotateY(3deg) translateX(3px);
+      opacity: .88;
     }
 
-    .book-page canvas {
+    .book-leaf {
+      min-width: 0;
+      min-height: 460px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .book-leaf.left {
+      border-right: 1px solid #d7dfe4;
+      box-shadow: inset -12px 0 18px -18px rgba(0,0,0,.55);
+    }
+
+    .book-leaf.right {
+      box-shadow: inset 12px 0 18px -18px rgba(0,0,0,.55);
+    }
+
+    .book-leaf canvas {
       display: block;
       max-width: 100%;
       max-height: 76vh;
       width: auto;
       height: auto;
       object-fit: contain;
+    }
+
+    .book-spine {
+      position: absolute;
+      z-index: 2;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 14px;
+      transform: translateX(-50%);
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(0,0,0,.10),
+        rgba(255,255,255,.7) 45%, rgba(0,0,0,.10));
+    }
+
+    .book-leaf.blank {
+      background: linear-gradient(90deg, #fdfdfd, #f7f8f9);
+    }
+
+    @media(max-width:700px) {
+      .book-stage { min-height: 330px; padding: 0; }
+      .book-page { min-height: 300px; }
+      .book-leaf { min-height: 300px; }
+      .book-leaf canvas { max-height: 58vh; }
+      .book-spine { width: 8px; }
     }
 
     .book-loading {
@@ -1754,10 +1797,14 @@
 
             <div class="book-stage">
               <div class="book-page" id="page-dasar">
-                <div class="book-loading" id="loading-dasar">
-                  Memuat materi dasar...
+                <div class="book-leaf left" id="leaf-dasar-left">
+                  <div class="book-loading" id="loading-dasar">Memuat materi dasar...</div>
+                  <canvas id="canvas-dasar-left" hidden></canvas>
                 </div>
-                <canvas id="canvas-dasar" hidden></canvas>
+                <div class="book-leaf right" id="leaf-dasar-right">
+                  <canvas id="canvas-dasar-right" hidden></canvas>
+                </div>
+                <div class="book-spine" aria-hidden="true"></div>
               </div>
             </div>
 
@@ -1793,10 +1840,14 @@
 
             <div class="book-stage">
               <div class="book-page" id="page-jobsheet">
-                <div class="book-loading" id="loading-jobsheet">
-                  Memuat jobsheet praktik...
+                <div class="book-leaf left" id="leaf-jobsheet-left">
+                  <div class="book-loading" id="loading-jobsheet">Memuat jobsheet praktik...</div>
+                  <canvas id="canvas-jobsheet-left" hidden></canvas>
                 </div>
-                <canvas id="canvas-jobsheet" hidden></canvas>
+                <div class="book-leaf right" id="leaf-jobsheet-right">
+                  <canvas id="canvas-jobsheet-right" hidden></canvas>
+                </div>
+                <div class="book-spine" aria-hidden="true"></div>
               </div>
             </div>
 
@@ -1832,10 +1883,14 @@
 
             <div class="book-stage">
               <div class="book-page" id="page-topografi">
-                <div class="book-loading" id="loading-topografi">
-                  Memuat materi peta topografi...
+                <div class="book-leaf left" id="leaf-topografi-left">
+                  <div class="book-loading" id="loading-topografi">Memuat materi peta topografi...</div>
+                  <canvas id="canvas-topografi-left" hidden></canvas>
                 </div>
-                <canvas id="canvas-topografi" hidden></canvas>
+                <div class="book-leaf right" id="leaf-topografi-right">
+                  <canvas id="canvas-topografi-right" hidden></canvas>
+                </div>
+                <div class="book-spine" aria-hidden="true"></div>
               </div>
             </div>
 
@@ -2382,7 +2437,7 @@
     });
 
     /* =================================
-       PDF.JS FLIPBOOK
+       PDF.JS FLIPBOOK - DUA HALAMAN
     ================================= */
 
     if (window.pdfjsLib) {
@@ -2391,195 +2446,130 @@
     }
 
     const books = {
-      dasar: {
-        url: "materi_dasar.pdf",
-        pdf: null,
-        page: 1,
-        total: 0,
-        loading: false,
-        loaded: false
-      },
-
-      jobsheet: {
-        url: "template_jobsheet.pdf",
-        pdf: null,
-        page: 1,
-        total: 0,
-        loading: false,
-        loaded: false
-      },
-
-      topografi: {
-        url: "materi_peta_topografi.pdf",
-        pdf: null,
-        page: 1,
-        total: 0,
-        loading: false,
-        loaded: false
-      }
+      dasar: { url: "materi_dasar.pdf", pdf: null, page: 1, total: 0, loading: false, loaded: false },
+      jobsheet: { url: "template_jobsheet.pdf", pdf: null, page: 1, total: 0, loading: false, loaded: false },
+      topografi: { url: "materi_peta_topografi.pdf", pdf: null, page: 1, total: 0, loading: false, loaded: false }
     };
 
     function updateBookControls(bookId) {
       const book = books[bookId];
+      const lastPage = Math.min(book.page + 1, book.total);
+      const indicator = document.getElementById("indicator-" + bookId);
 
-      document.getElementById("indicator-" + bookId).textContent =
-        "Halaman " + (book.total ? book.page : 0) +
-        " / " + book.total;
+      indicator.textContent = book.total
+        ? (book.page === lastPage
+            ? `Halaman ${book.page} / ${book.total}`
+            : `Halaman ${book.page}–${lastPage} / ${book.total}`)
+        : "Halaman 0 / 0";
 
       document.getElementById("prev-" + bookId).disabled =
         !book.loaded || book.page <= 1;
-
       document.getElementById("next-" + bookId).disabled =
-        !book.loaded || book.page >= book.total;
+        !book.loaded || book.page + 1 >= book.total;
     }
 
     async function loadBook(bookId) {
       const book = books[bookId];
-
       if (book.loaded || book.loading) return;
 
       if (!window.pdfjsLib) {
-        showBookError(
-          bookId,
-          "Pustaka PDF belum berhasil dimuat. Periksa koneksi internet kemudian muat ulang halaman."
-        );
+        showBookError(bookId, "PDF.js belum berhasil dimuat. Periksa koneksi internet lalu muat ulang halaman.");
         return;
       }
 
       book.loading = true;
-
-      const loadingElement =
-        document.getElementById("loading-" + bookId);
-
-      loadingElement.textContent = "Sedang memuat dokumen PDF...";
+      document.getElementById("loading-" + bookId).textContent = "Sedang memuat dokumen PDF...";
 
       try {
-        const loadingTask = pdfjsLib.getDocument({
-          url: book.url
-        });
-
-        book.pdf = await loadingTask.promise;
+        const task = pdfjsLib.getDocument({ url: book.url });
+        book.pdf = await task.promise;
         book.total = book.pdf.numPages;
         book.page = 1;
         book.loaded = true;
         book.loading = false;
-
-        await renderBookPage(bookId);
-
+        await renderBookSpread(bookId);
       } catch (error) {
         console.error("Gagal memuat PDF:", bookId, error);
-
         book.loading = false;
-
-        showBookError(
-          bookId,
-          "Dokumen belum dapat dimuat. Pastikan nama file PDF benar dan file berada dalam folder yang sama dengan index.html."
-        );
+        showBookError(bookId, "PDF tidak dapat dimuat. Pastikan file PDF ada di folder yang sama dan nama filenya sama persis.");
       }
     }
 
-    async function renderBookPage(bookId) {
+    async function renderSingleBookPage(bookId, pageNumber, side) {
       const book = books[bookId];
+      const canvas = document.getElementById(`canvas-${bookId}-${side}`);
+      const leaf = document.getElementById(`leaf-${bookId}-${side}`);
 
-      if (!book.pdf) return;
+      if (pageNumber > book.total) {
+        canvas.hidden = true;
+        leaf.classList.add("blank");
+        return;
+      }
 
-      const canvas = document.getElementById("canvas-" + bookId);
-      const loading = document.getElementById("loading-" + bookId);
+      leaf.classList.remove("blank");
+      const page = await book.pdf.getPage(pageNumber);
+      const stage = document.querySelector(`#book-${bookId} .book-stage`);
+      const availableWidth = Math.max(150, (stage.clientWidth - 55) / 2);
+      const maxHeight = Math.max(220, window.innerHeight * .68);
+      const original = page.getViewport({ scale: 1 });
+      const scale = Math.min(availableWidth / original.width, maxHeight / original.height, 1.6);
+      const viewport = page.getViewport({ scale });
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
       const context = canvas.getContext("2d");
 
+      canvas.width = Math.floor(viewport.width * ratio);
+      canvas.height = Math.floor(viewport.height * ratio);
+      canvas.style.width = `${Math.floor(viewport.width)}px`;
+      canvas.style.height = `${Math.floor(viewport.height)}px`;
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+      await page.render({ canvasContext: context, viewport }).promise;
+      canvas.hidden = false;
+    }
+
+    async function renderBookSpread(bookId) {
+      const book = books[bookId];
+      if (!book.pdf) return;
+
+      const loading = document.getElementById("loading-" + bookId);
       try {
-        const page = await book.pdf.getPage(book.page);
-
-        const stage = document.querySelector(
-          "#book-" + bookId + " .book-stage"
-        );
-
-        const maxWidth = Math.max(250, stage.clientWidth - 25);
-        const maxHeight = Math.max(250, window.innerHeight * .65);
-
-        const originalViewport = page.getViewport({
-          scale: 1
-        });
-
-        const scale = Math.min(
-          maxWidth / originalViewport.width,
-          maxHeight / originalViewport.height,
-          1.7
-        );
-
-        const viewport = page.getViewport({
-          scale: scale
-        });
-
-        const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-
-        canvas.width = Math.floor(viewport.width * pixelRatio);
-        canvas.height = Math.floor(viewport.height * pixelRatio);
-
-        canvas.style.width = Math.floor(viewport.width) + "px";
-        canvas.style.height = Math.floor(viewport.height) + "px";
-
-        context.setTransform(
-          pixelRatio, 0, 0, pixelRatio, 0, 0
-        );
-
-        await page.render({
-          canvasContext: context,
-          viewport: viewport
-        }).promise;
-
+        await Promise.all([
+          renderSingleBookPage(bookId, book.page, "left"),
+          renderSingleBookPage(bookId, book.page + 1, "right")
+        ]);
         loading.hidden = true;
-        canvas.hidden = false;
-
         updateBookControls(bookId);
-
       } catch (error) {
-        console.error("Gagal menampilkan halaman PDF:", error);
-
-        showBookError(
-          bookId,
-          "Halaman PDF tidak dapat ditampilkan. Silakan coba kembali."
-        );
+        console.error("Gagal menampilkan dua halaman PDF:", bookId, error);
+        showBookError(bookId, "Halaman PDF tidak dapat ditampilkan. Muat ulang halaman dan coba kembali.");
       }
     }
 
     function showBookError(bookId, message) {
       const loading = document.getElementById("loading-" + bookId);
-      const canvas = document.getElementById("canvas-" + bookId);
-
       loading.hidden = false;
-      canvas.hidden = true;
-
       loading.textContent = message;
+      document.getElementById("canvas-" + bookId + "-left").hidden = true;
+      document.getElementById("canvas-" + bookId + "-right").hidden = true;
       updateBookControls(bookId);
     }
 
     async function changePage(bookId, direction) {
       const book = books[bookId];
-
       if (!book.loaded || book.loading) return;
 
-      const nextPage = book.page + direction;
-
+      const nextPage = book.page + direction * 2;
       if (nextPage < 1 || nextPage > book.total) return;
 
-      const pageElement = document.getElementById("page-" + bookId);
-
-      pageElement.classList.remove("turn-next", "turn-prev");
-
-      void pageElement.offsetWidth;
-
-      pageElement.classList.add(
-        direction > 0 ? "turn-next" : "turn-prev"
-      );
+      const spread = document.getElementById("page-" + bookId);
+      spread.classList.remove("turn-next", "turn-prev");
+      void spread.offsetWidth;
+      spread.classList.add(direction > 0 ? "turn-next" : "turn-prev");
 
       book.page = nextPage;
-
-      await new Promise(resolve => setTimeout(resolve, 150));
-
-      await renderBookPage(bookId);
-
-      pageElement.classList.remove("turn-next", "turn-prev");
+      await new Promise(resolve => setTimeout(resolve, 160));
+      await renderBookSpread(bookId);
+      spread.classList.remove("turn-next", "turn-prev");
     }
 
     /* =================================
@@ -2598,7 +2588,7 @@
           const bookId = activeBookTab.dataset.book;
 
           if (books[bookId].loaded) {
-            renderBookPage(bookId);
+            renderBookSpread(bookId);
           }
         }
       });
